@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='levels')}"></header>
+
+<main class="page" data-testid="level-2-page" th:attr="data-module=${current.key()}">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/level-1}">Level 1</a><span class="sep">/</span>
+            <span aria-current="page" th:text="${current.title()}">Module</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Layered navigation · level 2 of 3</span>
+            <h1 th:text="${current.icon()} + ' ' + ${current.title()}">Forms &amp; Inputs</h1>
+            <p class="lead" th:text="${current.blurb()}">Module description.</p>
+            <div class="flex wrap gap-8 mt-16">
+                <span class="badge badge-brand" th:text="${current.sections().size()} + ' sections'">5 sections</span>
+                <span class="badge mono" th:text="'?module=' + ${current.key()}">?module=forms</span>
+                <a class="badge badge-sky" th:href="@{/showcase}" data-testid="level2-showcase-link">Level 3 · Showcase ↗</a>
+            </div>
+        </div>
+
+        <div class="layout-toc">
+            <aside class="toc" data-testid="module-switcher">
+                <h2>Modules</h2>
+                <nav>
+                    <a th:each="module : ${modules}"
+                       th:href="@{/level-2(module=${module.key()})}"
+                       th:classappend="${module.key() == current.key()} ? 'is-active'"
+                       th:style="${module.key() == current.key()} ? 'background:var(--brand-soft);color:var(--brand-ink);font-weight:700' : ''"
+                       th:attr="data-testid='switch-' + ${module.key()}">
+                        <span th:text="${module.icon()}">⌨️</span>
+                        <span th:text="${module.title()}">Forms</span>
+                    </a>
+                </nav>
+                <div class="divider"></div>
+                <a class="small" th:href="@{/level-1}" data-testid="back-to-level1">← All modules</a>
+            </aside>
+
+            <div>
+                <div class="panel" data-testid="section-list">
+                    <div class="panel-head">
+                        <div>
+                            <h2 class="mb-0">Sections</h2>
+                            <span class="small muted">Each row is one level-3 destination.</span>
+                        </div>
+                        <span class="badge badge-ok">live links</span>
+                    </div>
+                    <div class="panel-body" style="display:grid;gap:10px">
+                        <a th:each="sec, iter : ${current.sections()}"
+                           th:href="${sec.deepLink()}"
+                           class="demo flex between center gap-16"
+                           style="color:inherit;margin:0"
+                           th:attr="data-testid='section-' + ${sec.id()},data-section=${sec.id()}">
+                            <div class="flex center gap-12">
+                                <span class="avatar" th:text="${iter.count}">1</span>
+                                <div>
+                                    <strong class="small" th:text="${sec.title()}">Section title</strong>
+                                    <div class="small muted" th:text="${sec.blurb()}">Section blurb.</div>
+                                </div>
+                            </div>
+                            <span class="badge" th:text="${sec.id()}">id</span>
+                        </a>
+                    </div>
+                    <div class="panel-foot small muted">
+                        Tip: assert that <code>data-module</code> on the page root and the highlighted sidebar entry both changed after navigation.
+                    </div>
+                </div>
+
+                <div class="grid grid-2 mt-24">
+                    <div class="card">
+                        <h3>Deep-link check</h3>
+                        <p class="small muted">The section IDs above are anchors on the showcase page. A Playwright test can deep-link directly:</p>
+                        <pre class="mt-8"><code>page.navigate("http://localhost:8080/showcase#" + sectionId);
+assertThat(page.locator("#" + sectionId)).isVisible();</code></pre>
+                    </div>
+                    <div class="card">
+                        <h3>URL state</h3>
+                        <p class="small muted">Module switching is a plain GET with a query parameter. No JavaScript required, so tests stay deterministic.</p>
+                        <div class="note mt-16">
+                            Current URL query: <code th:text="'?module=' + ${current.key()}">?module=forms</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

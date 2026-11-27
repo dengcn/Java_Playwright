@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='dynamic')}"></header>
+
+<main class="page" data-testid="dynamic-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Dynamic content</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · time &amp; async</span>
+            <h1>Dynamic DOM, polling &amp; shadow DOM</h1>
+            <p class="lead">
+                Delayed nodes, countdowns, polling, server-sent events, infinite scroll, lazy images,
+                dynamically injected frames and nested shadow roots.
+            </p>
+        </div>
+
+        <!-- -------------------------------------------------------------- delays -->
+        <section class="card section" data-testid="section-delays">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Timeouts</span>
+                    <h2>Delayed &amp; transient content</h2>
+                    <p>Elements that appear after a delay, disappear again, or change while you watch.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="demo">
+                    <div class="demo-label">Delayed render</div>
+                    <button class="btn btn-primary" type="button" id="load-slow" data-testid="load-slow">
+                        <span class="spinner" id="slow-spinner" hidden></span>
+                        Load after 1.5s
+                    </button>
+                    <div id="slow-result" class="note mt-16" hidden data-testid="slow-result">
+                        Served by <code>/api/slow</code> at <span class="mono" data-slow-time>—</span>
+                    </div>
+                    <div id="slow-error" class="alert alert-danger mt-16" hidden data-testid="slow-error">
+                        <span class="alert-icon">×</span><div class="alert-body">Request failed.</div>
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Countdown (5 → 0)</div>
+                    <div class="flex gap-12 center">
+                        <span class="badge badge-brand mono" id="countdown" data-testid="countdown">5</span>
+                        <button class="btn btn-sm" type="button" id="start-countdown" data-testid="start-countdown">Start</button>
+                    </div>
+                    <div class="tiny muted mt-12" id="countdown-state" data-testid="countdown-state">Not started.</div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Transient node</div>
+                    <button class="btn btn-sm" type="button" id="spawn-transient" data-testid="spawn-transient">Spawn for 4s</button>
+                    <div class="mt-12" id="transient-area" data-testid="transient-area">
+                        <p class="tiny muted mb-0">Nothing here yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------- async data -->
+        <section class="card section" data-testid="section-async-data">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Network</span>
+                    <h2>Polling &amp; server-sent events</h2>
+                    <p>Poll an endpoint on a timer, or subscribe to a stream that pushes five ticks.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Polling /api/status</div>
+                    <div class="flex gap-8 wrap center">
+                        <button class="btn btn-sm" type="button" id="status-start" data-testid="status-start">Start</button>
+                        <button class="btn btn-sm" type="button" id="status-stop" data-testid="status-stop">Stop</button>
+                        <button class="btn btn-sm" type="button" id="status-reset" data-testid="status-reset">Reset</button>
+                        <span class="badge" id="status-badge" data-testid="status-badge">idle</span>
+                    </div>
+                    <div class="code-inline mt-12" id="status-output" data-testid="status-output">No status yet.</div>
+                    <div class="progress mt-12"><span id="status-bar" style="width:0%"></span></div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">SSE /api/events</div>
+                    <div class="flex gap-8 wrap center">
+                        <button class="btn btn-sm" type="button" id="sse-start" data-testid="sse-start">Subscribe</button>
+                        <button class="btn btn-sm" type="button" id="sse-stop" data-testid="sse-stop">Disconnect</button>
+                        <span class="badge" id="sse-badge" data-testid="sse-badge">closed</span>
+                    </div>
+                    <ul class="infinite-list mt-12" id="sse-events" data-testid="sse-events">
+                        <li><span class="muted">No events received.</span><span class="badge">0</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ infinite -->
+        <section class="card section" data-testid="section-infinite">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Scrolling</span>
+                    <h2>Infinite scroll feed</h2>
+                    <p>The container appends five rows whenever it gets near the bottom. There is also a manual button.</p>
+                </div>
+                <div class="flex gap-8">
+                    <button class="btn btn-sm" type="button" id="feed-reset" data-testid="feed-reset">Reset feed</button>
+                    <button class="btn btn-sm btn-primary" type="button" id="feed-more" data-testid="feed-more">Load more</button>
+                </div>
+            </div>
+
+            <div class="scroll-box" id="feed" data-testid="feed" style="height:300px">
+                <ul class="infinite-list" id="feed-list" data-testid="feed-list"></ul>
+                <div class="flex center gap-8" style="justify-content:center;padding:10px">
+                    <span class="spinner" id="feed-spinner" hidden data-testid="feed-spinner"></span>
+                    <span class="tiny muted" id="feed-end" data-testid="feed-end" hidden>End of feed</span>
+                </div>
+            </div>
+            <div class="tiny muted mt-8" id="feed-info" data-testid="feed-info">Scroll to load the first page.</div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- lazy -->
+        <section class="card section" data-testid="section-lazy">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Viewport</span>
+                    <h2>Lazy-loaded images</h2>
+                    <p>An <code>IntersectionObserver</code> swaps <code>data-src</code> into <code>src</code> when an image scrolls into view.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="force-lazy" data-testid="force-lazy">Force load all</button>
+            </div>
+
+            <div class="grid grid-3">
+                <figure class="demo" style="margin:0">
+                    <img data-src="/img/lazy-1.svg" src="/img/placeholder.svg" width="320" height="160" alt="Lazy gradient one"
+                         style="border-radius:8px;width:100%;height:auto" data-lazy data-testid="lazy-image-1">
+                    <figcaption class="tiny muted mt-8">lazy image 1</figcaption>
+                </figure>
+                <figure class="demo" style="margin:0">
+                    <img data-src="/img/lazy-2.svg" src="/img/placeholder.svg" width="320" height="160" alt="Lazy gradient two"
+                         style="border-radius:8px;width:100%;height:auto" data-lazy data-testid="lazy-image-2">
+                    <figcaption class="tiny muted mt-8">lazy image 2</figcaption>
+                </figure>
+                <figure class="demo" style="margin:0">
+                    <img data-src="/img/lazy-3.svg" src="/img/placeholder.svg" width="320" height="160" alt="Lazy gradient three"
+                         style="border-radius:8px;width:100%;height:auto" data-lazy data-testid="lazy-image-3">
+                    <figcaption class="tiny muted mt-8">lazy image 3</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- shadow -->
+        <section class="card section" id="shadow" data-testid="section-shadow">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 · Encapsulation</span>
+                    <h2>Open &amp; nested shadow DOM</h2>
+                    <p>Shadow-scoped styles, a named slot, an input and a form — all inside an open root.</p>
+                </div>
+                <span class="badge badge-ok">open mode</span>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Shadow host with slot</div>
+                    <div id="shadow-playground" data-testid="shadow-playground">
+                        <span slot="title">Slotted title from the light DOM</span>
+                        <p>Fallback light-DOM content.</p>
+                    </div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">How Playwright sees it</div>
+                    <pre><code>page.getByTestId("shadow-button").click();
+page.getByTestId("shadow-input").fill("via shadow");
+
+// CSS engines pierce open shadow roots
+page.locator("#shadow-playground button").count();</code></pre>
+                    <p class="small muted mb-0">A closed root would be invisible to locators — the page only uses <code>mode: "open"</code>.</p>
+                </div>
+            </div>
+
+            <div class="event-log mt-16" data-testid="shadow-event-log"><div data-log-body></div></div>
+        </section>
+
+        <!-- -------------------------------------------------------------- iframe -->
+        <section class="card section" data-testid="section-dynamic-frame">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">06 · Documents</span>
+                    <h2>Inject an iframe at runtime</h2>
+                    <p>Insert, wait for the new document, interact, remove.</p>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="inject-frame" data-testid="inject-frame">Insert editor frame</button>
+                <button class="btn" type="button" id="eject-frame" data-testid="eject-frame">Remove frame</button>
+            </div>
+            <div id="frame-slot" class="mt-16" data-testid="frame-slot">
+                <p class="small muted mb-0">No dynamic frame yet.</p>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ mutation -->
+        <section class="card section" data-testid="section-mutations">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">07 · Observation</span>
+                    <h2>Mutation log</h2>
+                    <p>Add, edit or clear nodes and watch a <code>MutationObserver</code> report the changes.</p>
+                </div>
+                <div class="flex gap-8">
+                    <button class="btn btn-sm" type="button" id="mutate-add" data-testid="mutate-add">Add</button>
+                    <button class="btn btn-sm" type="button" id="mutate-clear" data-testid="mutate-clear">Clear</button>
+                </div>
+            </div>
+            <div class="grid grid-2">
+                <div class="demo">
+                    <ul class="infinite-list" id="mutation-area" data-testid="mutation-area">
+                        <li><span>Initial node</span><span class="badge">stable</span></li>
+                    </ul>
+                </div>
+                <div class="event-log" data-testid="mutation-log"><div data-log-body></div></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/dynamic.js}"></script>
+</body>
+</html>

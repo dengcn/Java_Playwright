@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Level 1 frame</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="frame-doc" data-testid="frame-level-1">
+<div class="flex between center mb-8">
+    <h1 class="mb-0">Level 1 frame</h1>
+    <span class="badge badge-brand">frame-level-1</span>
+</div>
+<p class="small muted">Same-origin frame embedded in the parent page. Everything below level 2 lives inside another document.</p>
+
+<div class="form-grid">
+    <div class="field">
+        <label for="frame1-input">Level 1 input</label>
+        <input class="input" id="frame1-input" placeholder="Type at level 1…" data-testid="frame1-input">
+    </div>
+    <div class="field">
+        <label for="frame1-token">Token (readonly)</label>
+        <input class="input" id="frame1-token" value="frame-1-token" readonly data-testid="frame1-token">
+    </div>
+</div>
+
+<div class="btn-row mb-12">
+    <button class="btn btn-primary btn-sm" type="button" id="frame1-button" data-testid="frame1-button">Say hello</button>
+    <span class="small mono" id="frame1-output" data-testid="frame1-output">waiting…</span>
+</div>
+
+<div class="frame-box">
+    <div class="frame-bar"><span class="dot"></span> /frames/second · level 2</div>
+    <iframe id="frame-level-2" name="level-two" title="Level 2 frame"
+            th:src="@{/frames/second}" height="480"
+            style="width:100%;border:0" data-testid="frame-level-2-iframe"></iframe>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById('frame1-input');
+        var output = document.getElementById('frame1-output');
+        document.getElementById('frame1-button').addEventListener('click', function () {
+            output.textContent = input.value ? ('hello, ' + input.value) : 'hello, stranger';
+            if (window.parent && window.parent !== window) {
+                try { window.parent.postMessage({ frame: 'level-1', value: input.value }, '*'); } catch (e) { /* ignore */ }
+            }
+        });
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') document.getElementById('frame1-button').click();
+        });
+    })();
+</script>
+</body>
+</html>

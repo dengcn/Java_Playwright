@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editor frame</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="frame-doc" data-testid="frame-editor">
+<div class="flex between center mb-8">
+    <h4 class="mb-0">Editor frame</h4>
+    <span class="badge badge-ok" id="editor-status" data-testid="editor-status">ready</span>
+</div>
+
+<div contenteditable="true" class="input" id="editor-area" role="textbox" aria-multiline="true"
+     aria-label="Editor content" data-testid="editor-area"
+     style="min-height:64px;max-width:none;font-size:12.5px">Edit me through four frame levels.</div>
+
+<div class="flex gap-8 wrap center mt-8">
+    <input class="input input-sm" id="editor-note" placeholder="Short note…" style="max-width:190px" aria-label="Editor note" data-testid="editor-note">
+    <button class="btn btn-primary btn-sm" type="button" id="editor-save" data-testid="editor-save">Save</button>
+    <span class="tiny muted" id="editor-count" data-testid="editor-count">45 chars</span>
+</div>
+
+<script>
+    (function () {
+        var area = document.getElementById('editor-area');
+        var note = document.getElementById('editor-note');
+        var status = document.getElementById('editor-status');
+        var count = document.getElementById('editor-count');
+        function updateCount() { count.textContent = (area.textContent || '').trim().length + ' chars'; }
+        area.addEventListener('input', updateCount);
+        updateCount();
+        document.getElementById('editor-save').addEventListener('click', function () {
+            status.textContent = 'saved at ' + new Date().toLocaleTimeString();
+            status.className = 'badge badge-ok';
+            try {
+                window.parent.postMessage({ frame: 'editor', note: note.value }, '*');
+            } catch (e) { /* ignore */ }
+        });
+    })();
+</script>
+</body>
+</html>

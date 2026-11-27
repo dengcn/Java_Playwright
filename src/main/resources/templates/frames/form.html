@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form in a frame</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="frame-doc" data-testid="frame-form">
+<div class="flex between center mb-8">
+    <h4 class="mb-0">Form inside a frame</h4>
+    <span class="badge badge-sky">/frames/form</span>
+</div>
+
+<form action="/form/echo" method="post" data-testid="frame-form-element">
+    <input type="hidden" name="frame" value="1">
+    <div class="form-grid">
+        <div class="field">
+            <label for="frame-name">Name</label>
+            <input class="input" id="frame-name" name="frameName" placeholder="Ada" required data-testid="frame-name">
+        </div>
+        <div class="field">
+            <label for="frame-role">Role</label>
+            <select class="select" id="frame-role" name="frameRole" data-testid="frame-role">
+                <option value="dev">Developer</option>
+                <option value="qa">QA</option>
+                <option value="pm">Product</option>
+            </select>
+        </div>
+    </div>
+    <label class="check mb-12"><input type="checkbox" name="frameTerms" value="yes" data-testid="frame-terms"> <span>Remember this frame</span></label>
+    <div class="btn-row">
+        <button class="btn btn-primary btn-sm" type="submit" data-testid="frame-submit">Submit inside frame</button>
+        <span class="tiny muted">POST /form/echo · target=_self</span>
+    </div>
+</form>
+</body>
+</html>

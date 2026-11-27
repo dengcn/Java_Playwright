@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frame form result</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="frame-doc" data-testid="frame-form-result">
+<div class="flex between center mb-8">
+    <h4 class="mb-0">Form accepted in the frame</h4>
+    <span class="badge badge-ok" data-testid="result-page">result-page</span>
+</div>
+<p class="small muted">The frame navigated from <code>/frames/form</code> to <code>/form/echo</code> without touching the parent page.</p>
+
+<div class="table-wrap">
+    <table class="table table-compact" data-testid="frame-result-table">
+        <tbody>
+            <tr th:each="entry : ${params}" th:attr="data-testid='frame-result-' + ${entry.key}">
+                <th class="mono tiny" style="width:40%" th:text="${entry.key}">field</th>
+                <td><span th:each="value : ${entry.value}" th:text="${value}" class="badge badge-brand">value</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-sm mt-12" th:href="@{/frames/form}" data-testid="frame-result-again">Submit again</a>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='interactions')}"></header>
+
+<main class="page" data-testid="interactions-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Interactions</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · input</span>
+            <h1>Mouse, keyboard, drag &amp; resize</h1>
+            <p class="lead">
+                Click, double-click, right-click, hover, drag, drop, resize, type and press shortcuts.
+                Each event is written to the log so tests can assert behaviour, not just pixels.
+            </p>
+            <div class="flex wrap gap-8 mt-16">
+                <span class="badge badge-brand">click / dblclick / right-click</span>
+                <span class="badge badge-sky">HTML5 drag &amp; drop</span>
+                <span class="badge badge-warn">pointer resize</span>
+                <span class="badge badge-ok">keyboard shortcuts</span>
+            </div>
+        </div>
+
+        <!-- --------------------------------------------------------------- mouse -->
+        <section class="card section" data-testid="section-mouse">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Mouse</span>
+                    <h2>Clicks, hover &amp; pointer positions</h2>
+                    <p>Single click counts, double-click changes the surface, right-click opens a custom menu.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Click pad</div>
+                    <div id="click-pad" data-testid="click-pad" tabindex="0" role="button"
+                         style="height:170px;border:2px dashed var(--line-strong);border-radius:12px;display:grid;place-items:center;text-align:center;cursor:pointer;background:#fbfcff;user-select:none">
+                        <div>
+                            <div style="font-size:30px" id="click-emoji">🖱️</div>
+                            <strong class="small" id="click-title" data-testid="click-title">Click me</strong>
+                            <div class="tiny muted" id="click-detail" data-testid="click-detail">0 clicks · no coordinates yet</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 mt-12 wrap">
+                        <button class="btn btn-sm" type="button" id="reset-clicks" data-testid="reset-clicks">Reset counter</button>
+                        <span class="badge" id="dbl-state" data-testid="dbl-state">double-click: idle</span>
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Hover targets</div>
+                    <div class="card" id="hover-card" data-testid="hover-card" style="padding:16px;transition:.2s">
+                        <div class="flex between center">
+                            <div>
+                                <strong class="small" id="hover-card-title" data-testid="hover-card-title">Hover this card</strong>
+                                <div class="tiny muted" id="hover-card-state" data-testid="hover-card-state">state: idle</div>
+                            </div>
+                            <span class="spinner" id="hover-spinner" hidden></span>
+                        </div>
+                    </div>
+                    <div class="flex gap-12 wrap mt-16 center">
+                        <button class="btn tip" data-tip="Tooltip via CSS ::after" data-testid="hover-tooltip">CSS tooltip</button>
+                        <div class="menu">
+                            <button class="btn" type="button" data-menu-trigger aria-expanded="false" data-testid="hover-menu-trigger">Hover or click ▾</button>
+                            <ul class="menu-list">
+                                <li><button class="menu-item" type="button" data-testid="hover-menu-item">Menu item</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="tiny muted mt-12 mb-0">Mouse enter/leave events update the state line and the log.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------- right click -->
+        <section class="card section" data-testid="section-right-click">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Right click</span>
+                    <h2>Context menu at the pointer</h2>
+                    <p>Right-click the board; the menu is positioned with viewport coordinates.</p>
+                </div>
+            </div>
+
+            <div id="context-board" class="demo" data-testid="context-board"
+                 style="min-height:170px;display:grid;place-items:center;cursor:context-menu;text-align:center">
+                <div>
+                    <div style="font-size:28px">📋</div>
+                    <strong class="small">Right-click this board</strong>
+                    <div class="tiny muted">Custom menu, positioned at <code>clientX/clientY</code>.</div>
+                </div>
+            </div>
+
+            <ul class="menu-list" id="context-menu-board" data-testid="context-menu-board"
+                style="position:fixed;z-index:650;min-width:200px">
+                <li><button class="menu-item" type="button" data-board-action="copy" data-testid="board-copy">Copy</button></li>
+                <li><button class="menu-item" type="button" data-board-action="paste" data-testid="board-paste">Paste</button></li>
+                <li><button class="menu-item" type="button" data-board-action="inspect" data-testid="board-inspect">Inspect</button></li>
+                <li class="menu-sep"></li>
+                <li><button class="menu-item" type="button" data-board-action="clear" style="color:var(--danger)" data-testid="board-clear">Clear</button></li>
+            </ul>
+            <div class="small muted mt-12" id="board-result" data-testid="board-result">No context action yet.</div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- drag -->
+        <section class="card section" data-testid="section-drag">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Drag &amp; drop</span>
+                    <h2>Sortable list, chips &amp; drop zone</h2>
+                    <p>HTML5 drag events. Playwright's <code>dragTo()</code> drives these directly.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Sortable backlog</div>
+                    <ul class="sortable" data-sortable id="backlog" data-testid="backlog-sortable">
+                        <li data-id="design"><span class="handle">⣿</span> Design review <span class="order">1</span></li>
+                        <li data-id="build"><span class="handle">⣿</span> Build pipeline <span class="order">2</span></li>
+                        <li data-id="test"><span class="handle">⣿</span> Test suite <span class="order">3</span></li>
+                        <li data-id="deploy"><span class="handle">⣿</span> Deploy <span class="order">4</span></li>
+                    </ul>
+                    <div class="tiny muted mt-8" id="backlog-order" data-testid="backlog-order">Order: design → build → test → deploy</div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Drag chips into the release</div>
+                    <div class="flex gap-8 wrap mb-12">
+                        <div class="chip" draggable="true" data-drag-item data-id="feature-a" data-testid="chip-feature-a" style="cursor:grab">feature A</div>
+                        <div class="chip" draggable="true" data-drag-item data-id="feature-b" data-testid="chip-feature-b" style="cursor:grab">feature B</div>
+                        <div class="chip" draggable="true" data-drag-item data-id="hotfix" data-testid="chip-hotfix" style="cursor:grab">hotfix</div>
+                    </div>
+                    <div class="dropzone" data-drop-target data-testid="release-dropzone">
+                        <strong>Drop into release 4.2</strong>
+                        <span>each dropped chip stays in the zone</span>
+                        <div class="flex gap-4 wrap mt-8" data-drop-result></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- resize -->
+        <section class="card section" data-testid="section-resize">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Pointer drag</span>
+                    <h2>Resizable splitter</h2>
+                    <p>Press the handle and drag, or focus it and use <kbd>←</kbd>/<kbd>→</kbd>.</p>
+                </div>
+                <span class="badge" id="split-width" data-testid="split-width">left: 50%</span>
+            </div>
+
+            <div class="split" id="split" data-testid="split">
+                <div class="split-pane" id="split-left">
+                    <strong class="small">Left pane</strong>
+                    <p class="tiny muted mb-0">Width is driven by <code>grid-template-columns</code>.</p>
+                </div>
+                <div class="split-handle" id="split-handle" role="separator" aria-orientation="vertical"
+                     aria-label="Resize panes" tabindex="0" data-testid="split-handle"></div>
+                <div class="split-pane" id="split-right">
+                    <strong class="small">Right pane</strong>
+                    <p class="tiny muted mb-0">Drag the divider or focus it and press arrow keys.</p>
+                </div>
+            </div>
+            <div class="btn-row mt-12">
+                <button class="btn btn-sm" type="button" id="split-reset" data-testid="split-reset">Reset split</button>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ keyboard -->
+        <section class="card section" data-testid="section-keyboard">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 · Keyboard</span>
+                    <h2>Keys, focus &amp; shortcuts</h2>
+                    <p>Global key capture, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, focus/blur logging and Enter-to-submit.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Shortcut &amp; key display</div>
+                    <div class="flex gap-8 wrap center">
+                        <button class="btn btn-sm" type="button" id="open-palette" data-testid="open-palette">Open palette (Ctrl+K)</button>
+                        <span class="badge mono" id="last-key" data-testid="last-key">last key: —</span>
+                    </div>
+                    <div class="field mt-16">
+                        <label for="key-input">Type and watch the events</label>
+                        <input class="input" id="key-input" placeholder="Press Enter to submit" data-testid="key-input">
+                    </div>
+                    <div class="tiny muted" id="key-output" data-testid="key-output">No key events yet.</div>
+                    <label class="check mt-16"><input type="checkbox" id="capture-keys" checked data-testid="capture-keys"> <span>Capture global key events</span></label>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Focus order &amp; blur</div>
+                    <div class="field">
+                        <label for="focus-a">First field</label>
+                        <input class="input" id="focus-a" data-testid="focus-a" placeholder="Focus me">
+                    </div>
+                    <div class="field">
+                        <label for="focus-b">Second field</label>
+                        <input class="input" id="focus-b" data-testid="focus-b" placeholder="Then me">
+                    </div>
+                    <button class="btn btn-sm" type="button" id="focus-c" data-testid="focus-c">Third stop (button)</button>
+                    <div class="tiny muted mt-12" id="focus-log" data-testid="focus-log">Focus: none</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- scroll -->
+        <section class="card section" data-testid="section-scroll">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">06 · Scroll</span>
+                    <h2>Scroll containers</h2>
+                    <p>Scroll to an item, to the bottom, or assert the scroll offset after an action.</p>
+                </div>
+                <span class="badge" id="scroll-state" data-testid="scroll-state">top</span>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="scroll-box" id="scroll-box" data-testid="scroll-box">
+                    <div th:each="i : ${#numbers.sequence(1, 22)}" class="flex between center"
+                         style="padding:6px 0;border-bottom:1px solid var(--line)"
+                         th:attr="data-testid='scroll-row-' + ${i}">
+                        <span class="small">Scroll row <span th:text="${i}">1</span></span>
+                        <button class="btn btn-sm" type="button" th:attr="data-testid='scroll-open-' + ${i}">Open</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="btn-row">
+                        <button class="btn btn-sm" type="button" id="scroll-bottom" data-testid="scroll-bottom">Scroll to bottom</button>
+                        <button class="btn btn-sm" type="button" id="scroll-top" data-testid="scroll-top">Scroll to top</button>
+                        <button class="btn btn-sm" type="button" id="scroll-row-15" data-testid="scroll-row-15-button">Scroll to row 15</button>
+                    </div>
+                    <div class="note small mt-16" id="scroll-output" data-testid="scroll-output">scrollTop: 0</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="event-log" data-testid="event-log"><div data-log-body></div></div>
+    </div>
+</main>
+
+<!-- command palette -->
+<div class="modal-backdrop" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="palette-title" aria-hidden="true" data-level="1" data-testid="command-palette">
+    <div class="modal" style="width:min(560px,100%);align-self:start;margin-top:10vh">
+        <div class="modal-header">
+            <h3 id="palette-title">Command palette</h3>
+            <button class="modal-close" type="button" data-close-modal="command-palette" aria-label="Close palette">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="field">
+                <label class="sr-only" for="palette-input">Search commands</label>
+                <input class="input" id="palette-input" data-autofocus placeholder="Type to filter…" data-testid="palette-input">
+            </div>
+            <ul class="menu-list" style="position:static;display:block;box-shadow:none;border:0;padding:0" id="palette-list" data-testid="palette-list">
+                <li><button class="menu-item" type="button" data-palette-command="Go to showcase">Go to showcase</button></li>
+                <li><button class="menu-item" type="button" data-palette-command="Open tables lab">Open tables lab</button></li>
+                <li><button class="menu-item" type="button" data-palette-command="Run smoke tests">Run smoke tests</button></li>
+                <li><button class="menu-item" type="button" data-palette-command="Toggle theme">Toggle theme</button></li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <span class="tiny muted">Ctrl+K to open · Esc to close</span>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/widgets.js}"></script>
+<script th:src="@{/js/interactions.js}"></script>
+</body>
+</html>

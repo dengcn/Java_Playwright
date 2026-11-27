@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='tables')}"></header>
+
+<main class="page" data-testid="tables-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Tables</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · data grids</span>
+            <h1>Tables &amp; data grids</h1>
+            <p class="lead">
+                Sorting, filtering, row selection, inline editing, expandable details, sticky headers and a
+                server-paginated grid backed by <code>/api/items</code>.
+            </p>
+        </div>
+
+        <!-- ------------------------------------------------------ main data table -->
+        <section class="card section" data-testid="section-main-table">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Client side</span>
+                    <h2>Sort, filter &amp; select</h2>
+                    <p>Rows carry stable ids; the header checkboxes manage selection and indeterminate state.</p>
+                </div>
+                <div class="flex gap-8 wrap center">
+                    <input class="input input-sm" id="table-filter" placeholder="Filter by name or role…"
+                           aria-label="Filter table" data-testid="table-filter" style="width:220px">
+                    <button class="btn btn-sm" type="button" id="bulk-archive" data-testid="bulk-archive">Archive selected</button>
+                </div>
+            </div>
+
+            <div class="table-wrap scroll-y" style="max-height:430px">
+                <table class="table table-sort" data-sort-table data-testid="main-table">
+                    <caption class="sr-only">People, sortable by every column</caption>
+                    <thead>
+                        <tr>
+                            <th style="width:34px"><input type="checkbox" id="all-people" aria-label="Select all people" data-testid="all-people"></th>
+                            <th aria-sort="none"><button type="button" data-sort data-testid="sort-person">Person <span class="arrow">▲▼</span></button></th>
+                            <th aria-sort="none"><button type="button" data-sort data-testid="sort-team">Team <span class="arrow">▲▼</span></button></th>
+                            <th aria-sort="none"><button type="button" data-sort data-testid="sort-points">Points <span class="arrow">▲▼</span></button></th>
+                            <th>State</th>
+                            <th class="num">Salary</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-testid="person-row-1" data-name="Ada Lovelace" data-role="Engineer">
+                            <td><input type="checkbox" class="person-check" data-testid="person-check-1" aria-label="Select Ada Lovelace"></td>
+                            <td><a href="#main-table" data-testid="person-link-1">Ada Lovelace</a></td>
+                            <td>Platform</td>
+                            <td data-sort-value="98">98</td>
+                            <td><span class="badge badge-ok"><span class="dot"></span> active</span></td>
+                            <td class="num" data-sort-value="1200">$1,200</td>
+                            <td><button class="btn btn-sm" type="button" data-row-action="ada" data-testid="person-edit-1">Edit</button></td>
+                        </tr>
+                        <tr data-testid="person-row-2" data-name="Grace Hopper" data-role="Architect">
+                            <td><input type="checkbox" class="person-check" data-testid="person-check-2" aria-label="Select Grace Hopper"></td>
+                            <td><a href="#main-table" data-testid="person-link-2">Grace Hopper</a></td>
+                            <td>Compilers</td>
+                            <td data-sort-value="91">91</td>
+                            <td><span class="badge badge-warn"><span class="dot"></span> paused</span></td>
+                            <td class="num" data-sort-value="2400">$2,400</td>
+                            <td><button class="btn btn-sm" type="button" data-row-action="grace" data-testid="person-edit-2">Edit</button></td>
+                        </tr>
+                        <tr data-testid="person-row-3" data-name="Alan Turing" data-role="Researcher">
+                            <td><input type="checkbox" class="person-check" data-testid="person-check-3" aria-label="Select Alan Turing"></td>
+                            <td><a href="#main-table" data-testid="person-link-3">Alan Turing</a></td>
+                            <td>Research</td>
+                            <td data-sort-value="100">100</td>
+                            <td><span class="badge badge-ok"><span class="dot"></span> active</span></td>
+                            <td class="num" data-sort-value="900">$900</td>
+                            <td><button class="btn btn-sm" type="button" data-row-action="alan" data-testid="person-edit-3">Edit</button></td>
+                        </tr>
+                        <tr data-testid="person-row-4" data-name="Margaret Hamilton" data-role="Lead">
+                            <td><input type="checkbox" class="person-check" data-testid="person-check-4" aria-label="Select Margaret Hamilton"></td>
+                            <td><a href="#main-table" data-testid="person-link-4">Margaret Hamilton</a></td>
+                            <td>Apollo</td>
+                            <td data-sort-value="87">87</td>
+                            <td><span class="badge badge-sky"><span class="dot"></span> review</span></td>
+                            <td class="num" data-sort-value="3100">$3,100</td>
+                            <td><button class="btn btn-sm" type="button" data-row-action="margaret" data-testid="person-edit-4">Edit</button></td>
+                        </tr>
+                        <tr data-testid="person-row-5" data-name="Linus Torvalds" data-role="Maintainer">
+                            <td><input type="checkbox" class="person-check" data-testid="person-check-5" aria-label="Select Linus Torvalds"></td>
+                            <td><a href="#main-table" data-testid="person-link-5">Linus Torvalds</a></td>
+                            <td>Kernel</td>
+                            <td data-sort-value="76">76</td>
+                            <td><span class="badge"><span class="dot"></span> idle</span></td>
+                            <td class="num" data-sort-value="1500">$1,500</td>
+                            <td><button class="btn btn-sm" type="button" data-row-action="linus" data-testid="person-edit-5">Edit</button></td>
+                        </tr>
+                        <tr data-testid="person-row-6" data-name="Katherine Johnson" data-role="Analyst">
+                            <td><input type="checkbox" class="person-check" data-testid="person-check-6" aria-label="Select Katherine Johnson"></td>
+                            <td><a href="#main-table" data-testid="person-link-6">Katherine Johnson</a></td>
+                            <td>Trajectory</td>
+                            <td data-sort-value="95">95</td>
+                            <td><span class="badge badge-ok"><span class="dot"></span> active</span></td>
+                            <td class="num" data-sort-value="1800">$1,800</td>
+                            <td><button class="btn btn-sm" type="button" data-row-action="katherine" data-testid="person-edit-6">Edit</button></td>
+                        </tr>
+                    </tbody>
+                    <tbody id="filter-empty" hidden>
+                        <tr><td colspan="7" class="small muted" style="text-align:center;padding:24px">No rows match the filter.</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" class="small muted"><span id="people-selected" data-testid="people-selected">0 selected</span> · 6 rows</td>
+                            <td class="num"><strong>$10,900</strong></td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------- editable -->
+        <section class="card section" data-testid="section-editable-table">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Editing</span>
+                    <h2>Inline editable cells</h2>
+                    <p><code>contenteditable</code> cells plus add/remove rows. Playwright can <code>fill()</code> a contenteditable cell.</p>
+                </div>
+                <div class="flex gap-8">
+                    <button class="btn btn-sm" type="button" id="add-table-row" data-testid="add-table-row">Add row</button>
+                    <button class="btn btn-sm btn-primary" type="button" id="save-table" data-testid="save-table">Save table</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table" data-testid="editable-table">
+                    <thead><tr><th>Task</th><th>Owner</th><th>Status</th><th style="width:90px"></th></tr></thead>
+                    <tbody id="editable-body">
+                        <tr data-testid="editable-row-1">
+                            <td contenteditable="true" data-testid="cell-task-1">Write locators</td>
+                            <td contenteditable="true" data-testid="cell-owner-1">Ada</td>
+                            <td contenteditable="true" data-testid="cell-status-1">in progress</td>
+                            <td><button class="btn btn-sm" type="button" data-remove-row data-testid="remove-row-1">Remove</button></td>
+                        </tr>
+                        <tr data-testid="editable-row-2">
+                            <td contenteditable="true" data-testid="cell-task-2">Fix flaky test</td>
+                            <td contenteditable="true" data-testid="cell-owner-2">Grace</td>
+                            <td contenteditable="true" data-testid="cell-status-2">done</td>
+                            <td><button class="btn btn-sm" type="button" data-remove-row data-testid="remove-row-2">Remove</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="event-log mt-16" data-testid="table-event-log"><div data-log-body></div></div>
+        </section>
+
+        <!-- ---------------------------------------------------------- expandable -->
+        <section class="card section" data-testid="section-expandable-table">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Disclosure rows</span>
+                    <h2>Expandable rows</h2>
+                    <p>Details live in a hidden sibling <code>&lt;tr&gt;</code>; the toggle flips <code>aria-expanded</code>.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table table-compact" data-testid="expandable-table">
+                    <thead><tr><th style="width:42px"></th><th>Run</th><th>Browser</th><th>Duration</th><th>Result</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><button class="row-toggle" type="button" data-expand-row="run-detail-1" aria-expanded="false" data-testid="expand-run-1">▸</button></td>
+                            <td class="mono tiny">#1041</td><td>Chromium</td><td>12.4s</td>
+                            <td><span class="badge badge-ok">passed</span></td>
+                        </tr>
+                        <tr id="run-detail-1" class="row-detail" hidden>
+                            <td></td>
+                            <td colspan="4">
+                                <div class="grid grid-3">
+                                    <div><span class="tiny muted">Spec</span><div class="mono tiny">checkout.spec.ts</div></div>
+                                    <div><span class="tiny muted">Retries</span><div class="mono tiny">0</div></div>
+                                    <div><span class="tiny muted">Artifacts</span><div><a href="#expandable-table" class="tiny">trace.zip</a></div></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><button class="row-toggle" type="button" data-expand-row="run-detail-2" aria-expanded="false" data-testid="expand-run-2">▸</button></td>
+                            <td class="mono tiny">#1042</td><td>Firefox</td><td>18.1s</td>
+                            <td><span class="badge badge-danger">failed</span></td>
+                        </tr>
+                        <tr id="run-detail-2" class="row-detail" hidden>
+                            <td></td>
+                            <td colspan="4">
+                                <div class="alert alert-danger mb-0"><span class="alert-icon">×</span><div class="alert-body"><strong>Expect timeout</strong>Locator <code>#checkout-total</code> was not visible after 5000ms.</div></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><button class="row-toggle" type="button" data-expand-row="run-detail-3" aria-expanded="false" data-testid="expand-run-3">▸</button></td>
+                            <td class="mono tiny">#1043</td><td>WebKit</td><td>9.7s</td>
+                            <td><span class="badge badge-warn">flaky</span></td>
+                        </tr>
+                        <tr id="run-detail-3" class="row-detail" hidden>
+                            <td></td>
+                            <td colspan="4">Passed on retry #1. Trace available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- remote -->
+        <section class="card section" data-testid="section-remote-table">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Server side</span>
+                    <h2>Paginated grid from JSON</h2>
+                    <p>Rows are fetched from <code>/api/items?page=…&amp;size=5</code>. Buttons disable at the edges.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="remote-reload" data-testid="remote-reload">Reload page 1</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table" data-testid="remote-table">
+                    <thead><tr><th>ID</th><th>Name</th><th>Owner</th><th>Status</th><th class="num">Amount</th></tr></thead>
+                    <tbody id="remote-body">
+                        <tr><td colspan="5" class="small muted" style="text-align:center;padding:20px">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="flex between center wrap gap-12 mt-16">
+                <div class="flex gap-12 center">
+                    <span class="spinner" id="remote-spinner" hidden data-testid="remote-spinner"></span>
+                    <span class="small muted" id="remote-info" data-testid="remote-info">Loading page 1…</span>
+                </div>
+                <div class="pagination">
+                    <button class="page-btn" type="button" id="remote-prev" data-testid="remote-prev" disabled>‹ Previous</button>
+                    <span class="page-btn" id="remote-page" data-testid="remote-page" aria-current="page">1</span>
+                    <button class="page-btn" type="button" id="remote-next" data-testid="remote-next">Next ›</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------ empty & sticky -->
+        <section class="card section" data-testid="section-empty-table">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 · Edge cases</span>
+                    <h2>Empty state &amp; sticky header</h2>
+                    <p>Tables that change shape are a classic source of strict-mode and visibility bugs.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="toggle-empty" data-testid="toggle-empty">Show empty state</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="table-wrap">
+                    <table class="table table-compact" data-testid="empty-table">
+                        <thead><tr><th>Queue</th><th>Pending</th><th>Action</th></tr></thead>
+                        <tbody id="empty-table-body">
+                            <tr data-testid="queue-row"><td>Nightly regression</td><td>4</td><td><button class="btn btn-sm" type="button">Run</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-wrap scroll-y" style="max-height:180px">
+                    <table class="table table-compact" data-testid="sticky-table">
+                        <thead><tr><th>#</th><th>Artifact</th><th>Size</th></tr></thead>
+                        <tbody>
+                            <tr th:each="i : ${#numbers.sequence(1, 12)}" th:attr="data-testid='artifact-' + ${i}">
+                                <td th:text="${i}">1</td>
+                                <td th:text="'trace-' + ${i} + '.zip'">trace.zip</td>
+                                <td class="mono tiny">1.2 MB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="note">
+            Playwright tip: for sorted rows use <code>page.getByTestId("main-table").locator("tbody tr").first()</code>
+            and assert its text. Sorting is synchronous here, so a web-first assertion on the first row is enough.
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/widgets.js}"></script>
+<script th:src="@{/js/tables.js}"></script>
+</body>
+</html>

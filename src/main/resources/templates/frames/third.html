@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Level 3 frame</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="frame-doc" data-testid="frame-level-3">
+<div class="flex between center mb-8">
+    <h3 class="mb-0">Level 3 frame</h3>
+    <span class="badge badge-warn">frame-level-3</span>
+</div>
+<p class="small muted mb-8">Last nested document before the editor. The iframe below is the fourth frame in the chain.</p>
+
+<div class="flex gap-8 wrap center mb-12">
+    <input class="input input-sm" style="max-width:200px" id="frame3-input" placeholder="Level 3 input…" aria-label="Level 3 input" data-testid="frame3-input">
+    <button class="btn btn-sm" type="button" id="frame3-button" data-testid="frame3-button">Reverse</button>
+    <span class="small mono" id="frame3-output" data-testid="frame3-output">—</span>
+</div>
+
+<div class="frame-box">
+    <div class="frame-bar"><span class="dot"></span> /frames/editor · editor</div>
+    <iframe id="frame-editor" name="editor-frame" title="Editor frame"
+            th:src="@{/frames/editor}" height="210"
+            style="width:100%;border:0" data-testid="frame-editor-iframe"></iframe>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById('frame3-input');
+        var output = document.getElementById('frame3-output');
+        document.getElementById('frame3-button').addEventListener('click', function () {
+            output.textContent = input.value.split('').reverse().join('') || '—';
+        });
+    })();
+</script>
+</body>
+</html>

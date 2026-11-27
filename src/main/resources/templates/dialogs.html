@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='dialogs')}"></header>
+
+<main class="page" data-testid="dialogs-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Dialogs</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · dialogs</span>
+            <h1>Alerts, modals, drawers &amp; toasts</h1>
+            <p class="lead">
+                Browser-native dialogs, a real <code>&lt;dialog&gt;</code>, custom modals with nested confirmation,
+                an off-canvas drawer and stacked toast notifications.
+            </p>
+        </div>
+
+        <!-- ------------------------------------------------------------- native -->
+        <section class="card section" data-testid="section-native-dialogs">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Browser native</span>
+                    <h2>alert, confirm &amp; prompt</h2>
+                    <p>These block the page. Playwright handles them with <code>page.onDialog()</code>.</p>
+                </div>
+            </div>
+
+            <div class="demo">
+                <div class="btn-row">
+                    <button class="btn btn-primary" type="button" id="btn-alert" data-testid="btn-alert">window.alert()</button>
+                    <button class="btn" type="button" id="btn-confirm" data-testid="btn-confirm">window.confirm()</button>
+                    <button class="btn" type="button" id="btn-prompt" data-testid="btn-prompt">window.prompt()</button>
+                </div>
+                <div class="note mt-16 small" data-testid="native-dialog-result">
+                    Result: <strong id="native-dialog-output">nothing yet</strong>
+                </div>
+                <pre class="mt-16"><code>page.onDialog(dialog -&gt; {
+    System.out.println(dialog.message());
+    dialog.accept("Ada");       // or dialog.dismiss()
+});</code></pre>
+            </div>
+
+            <div class="grid grid-2 mt-16">
+                <div class="demo">
+                    <div class="demo-label">Native &lt;dialog&gt; element</div>
+                    <button class="btn" type="button" id="open-native-dialog" data-testid="open-native-dialog">showModal()</button>
+                    <p class="tiny muted mt-8 mb-0">A real top-layer dialog with its own backdrop. <kbd>Esc</kbd> closes it.</p>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Non-modal dialog</div>
+                    <button class="btn" type="button" id="open-nonmodal" data-testid="open-nonmodal">show()</button>
+                    <p class="tiny muted mt-8 mb-0">Opens without blocking the rest of the page.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------------------------------------------------- custom -->
+        <section class="card section" data-testid="section-custom-modals">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · In-page</span>
+                    <h2>Custom modal &amp; nested confirmation</h2>
+                    <p>Always in the DOM, toggled by <code>.is-open</code>. Focus moves in and returns to the trigger.</p>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" type="button" data-open-modal="dlg-profile" data-testid="open-profile-modal">Edit profile</button>
+                <button class="btn" type="button" data-open-modal="dlg-nested-parent" data-testid="open-nested">Open nested example</button>
+                <button class="btn btn-danger" type="button" id="delete-account" data-testid="delete-account">Delete account…</button>
+                <button class="btn" type="button" data-open-drawer="drawer-filters" data-testid="open-filters-drawer">Open filters drawer</button>
+            </div>
+
+            <div class="alert alert-success mt-16" id="account-status" data-testid="account-status">
+                <span class="alert-icon">✓</span>
+                <div class="alert-body"><strong>Account active</strong>Nothing has been deleted.</div>
+            </div>
+
+            <div class="event-log mt-16" data-testid="dialog-event-log"><div data-log-body></div></div>
+        </section>
+
+        <!-- -------------------------------------------------------------- toasts -->
+        <section class="card section" data-testid="section-toasts">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Non-blocking</span>
+                    <h2>Toasts</h2>
+                    <p>Stacked, dismissible and optionally persistent. The stack is a single live region.</p>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-success" type="button" id="toast-ok" data-testid="toast-ok">Success toast</button>
+                <button class="btn" type="button" id="toast-info" data-testid="toast-info">Info toast</button>
+                <button class="btn btn-danger" type="button" id="toast-danger" data-testid="toast-danger">Danger toast</button>
+                <button class="btn" type="button" id="toast-persistent" data-testid="toast-persistent">Persistent toast</button>
+                <button class="btn btn-ghost" type="button" id="toast-stack-clear" data-testid="toast-stack-clear">Clear all</button>
+            </div>
+            <p class="tiny muted mt-12 mb-0">Toasts auto-dismiss after 3.5s except the persistent one, which only closes via its × button.</p>
+        </section>
+
+        <!-- ------------------------------------------------------------- drawer -->
+        <section class="card section" data-testid="section-drawer">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Off-canvas</span>
+                    <h2>Drawer from the right</h2>
+                    <p>A scrim plus a translated panel. Works together with modals for z-index practice.</p>
+                </div>
+            </div>
+            <div class="flex gap-16 wrap">
+                <button class="btn btn-primary" type="button" data-open-drawer="drawer-details" data-testid="open-drawer">Open details drawer</button>
+                <span class="badge" id="drawer-status" data-testid="drawer-status">drawer: closed</span>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- ---------------------------------------------------------------- modals -->
+<div class="modal-backdrop" id="dlg-profile" role="dialog" aria-modal="true" aria-labelledby="dlg-profile-title" aria-hidden="true" data-testid="modal-profile">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="dlg-profile-title">Edit profile</h3>
+            <button class="modal-close" type="button" data-close-modal="dlg-profile" aria-label="Close profile modal" data-testid="close-profile">×</button>
+        </div>
+        <form action="/form/echo" method="post">
+            <div class="modal-body">
+                <div class="field">
+                    <label for="profile-name">Display name</label>
+                    <input class="input" id="profile-name" name="displayName" value="Ada" data-autofocus data-testid="profile-name">
+                </div>
+                <div class="field">
+                    <label for="profile-email">Email</label>
+                    <input class="input" id="profile-email" name="email" type="email" value="ada@example.com" data-testid="profile-email">
+                </div>
+                <label class="switch"><input type="checkbox" name="public" checked data-testid="profile-public"><span class="track"></span><span>Public profile</span></label>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" type="button" data-close-modal="dlg-profile" data-testid="profile-cancel">Cancel</button>
+                <button class="btn btn-primary" type="submit" data-testid="profile-save">Save profile</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="dlg-nested-parent" role="dialog" aria-modal="true" aria-labelledby="dlg-nested-title" aria-hidden="true" data-level="1" data-testid="modal-nested-parent">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="dlg-nested-title">Parent dialog</h3>
+            <button class="modal-close" type="button" data-close-modal="dlg-nested-parent" aria-label="Close parent dialog" data-testid="close-parent">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">The child dialog is opened from here. Escape closes only the child first.</p>
+            <button class="btn btn-primary" type="button" data-open-modal="dlg-nested-child" data-testid="open-child">Open child</button>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-close-modal="dlg-nested-parent" data-testid="parent-close">Close parent</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="dlg-nested-child" role="dialog" aria-modal="true" aria-labelledby="dlg-child-title" aria-hidden="true" data-level="2" data-testid="modal-nested-child">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="dlg-child-title">Child dialog</h3>
+            <button class="modal-close" type="button" data-close-modal="dlg-nested-child" aria-label="Close child dialog" data-testid="close-child">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="alert alert-warning"><span class="alert-icon">!</span><div class="alert-body"><strong>Stacked layer</strong>Two backdrops are visible at once.</div></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" data-close-modal="dlg-nested-child" data-testid="child-ok">Got it</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="dlg-delete" role="dialog" aria-modal="true" aria-labelledby="dlg-delete-title" aria-hidden="true" data-testid="modal-delete">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="dlg-delete-title">Delete account?</h3>
+            <button class="modal-close" type="button" data-close-modal="dlg-delete" aria-label="Close delete dialog" data-testid="delete-cancel-x">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">This is a custom confirmation dialog, not <code>window.confirm</code>.</p>
+            <div class="alert alert-danger"><span class="alert-icon">!</span><div class="alert-body"><strong>Irreversible</strong>All projects and test runs will be removed.</div></div>
+            <div class="field mt-16">
+                <label for="delete-confirm">Type <code>DELETE</code> to continue</label>
+                <input class="input" id="delete-confirm" placeholder="DELETE" data-autofocus data-testid="delete-confirm-input">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-close-modal="dlg-delete" data-testid="delete-cancel">Cancel</button>
+            <button class="btn btn-danger" type="button" id="delete-confirm-yes" data-testid="delete-confirm-yes">Delete account</button>
+        </div>
+    </div>
+</div>
+
+<dialog id="dlg-native" class="native-dialog" data-testid="native-dialog">
+    <div class="modal-header">
+        <h3 class="mb-0">Native &lt;dialog&gt;</h3>
+        <button class="modal-close" type="button" data-close-native aria-label="Close native dialog">×</button>
+    </div>
+    <div class="modal-body">
+        <p class="mt-0 small">Opened with <code>showModal()</code>, which places it in the browser's top layer.</p>
+        <div class="field"><label for="dlg-native-note">Note</label><input class="input" id="dlg-native-note" data-testid="native-note"></div>
+    </div>
+    <form method="dialog" class="modal-footer">
+        <button class="btn" value="cancel" data-testid="native-cancel">Cancel</button>
+        <button class="btn btn-primary" value="confirm" data-testid="native-confirm">Confirm</button>
+    </form>
+</dialog>
+
+<dialog id="dlg-nonmodal" class="native-dialog" data-testid="nonmodal-dialog" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);margin:0">
+    <div class="modal-header">
+        <h3 class="mb-0">Non-modal dialog</h3>
+        <button class="modal-close" type="button" data-close-native aria-label="Close non-modal dialog">×</button>
+    </div>
+    <div class="modal-body">
+        <p class="mt-0 small">The page behind is still interactive. Try clicking a toast button while this is open.</p>
+        <button class="btn btn-sm" type="button" data-toast="Clicked behind a non-modal dialog" data-testid="behind-button">Action</button>
+    </div>
+</dialog>
+
+<div class="scrim" data-scrim-for="drawer-filters" data-testid="drawer-filters-scrim"></div>
+<aside class="drawer" id="drawer-filters" aria-hidden="true" aria-labelledby="drawer-filters-title" data-testid="drawer-filters">
+    <div class="drawer-header">
+        <h3 id="drawer-filters-title" class="mb-0">Filters</h3>
+        <button class="modal-close" type="button" data-close-drawer="drawer-filters" aria-label="Close filters" data-testid="close-filters">×</button>
+    </div>
+    <div class="drawer-body">
+        <div class="field">
+            <label for="filter-status">Status</label>
+            <select class="select" id="filter-status" data-testid="filter-status">
+                <option>All</option><option>Passed</option><option>Failed</option><option>Flaky</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="filter-search">Search</label>
+            <input class="input" id="filter-search" placeholder="Test name…" data-autofocus data-testid="filter-search">
+        </div>
+        <label class="switch"><input type="checkbox" checked data-testid="filter-retries"><span class="track"></span><span>Include retries</span></label>
+    </div>
+    <div class="drawer-footer">
+        <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="apply-filters" data-testid="apply-filters">Apply</button>
+            <button class="btn" type="button" data-close-drawer="drawer-filters" data-testid="reset-filters">Cancel</button>
+        </div>
+    </div>
+</aside>
+
+<div class="scrim" data-scrim-for="drawer-details" data-testid="drawer-details-scrim"></div>
+<aside class="drawer" id="drawer-details" aria-hidden="true" aria-labelledby="drawer-details-title" data-testid="drawer-details">
+    <div class="drawer-header">
+        <h3 id="drawer-details-title" class="mb-0">Run details</h3>
+        <button class="modal-close" type="button" data-close-drawer="drawer-details" aria-label="Close details" data-testid="close-details">×</button>
+    </div>
+    <div class="drawer-body">
+        <h4 class="small">Run #1042</h4>
+        <dl class="small">
+            <div class="flex between" style="padding:4px 0;border-bottom:1px solid var(--line)"><dt class="muted">Browser</dt><dd style="margin:0">Firefox</dd></div>
+            <div class="flex between" style="padding:4px 0;border-bottom:1px solid var(--line)"><dt class="muted">Duration</dt><dd style="margin:0">18.1s</dd></div>
+            <div class="flex between" style="padding:4px 0"><dt class="muted">Result</dt><dd style="margin:0"><span class="badge badge-danger">failed</span></dd></div>
+        </dl>
+        <div class="alert alert-danger mt-16"><span class="alert-icon">×</span><div class="alert-body">Expect timeout: <code>#checkout-total</code></div></div>
+    </div>
+    <div class="drawer-footer">
+        <button class="btn btn-primary btn-block" type="button" data-close-drawer="drawer-details" data-testid="details-done">Done</button>
+    </div>
+</aside>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/dialogs.js}"></script>
+</body>
+</html>

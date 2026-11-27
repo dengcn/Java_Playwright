@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='session')}"></header>
+
+<main class="page" data-testid="session-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Session &amp; storage</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · state</span>
+            <h1>Session, cookies &amp; browser storage</h1>
+            <p class="lead">
+                A server-side HTTP session, a sign-in flow, cookies, <code>localStorage</code>,
+                <code>sessionStorage</code> and IndexedDB — each with its own reset control.
+            </p>
+        </div>
+
+        <!-- -------------------------------------------------------- server session -->
+        <section class="card section" data-testid="section-server-session">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Server side</span>
+                    <h2>HTTP session</h2>
+                    <p>The values below come from <code>HttpSession</code> on the Spring Boot side.</p>
+                </div>
+                <span class="badge" th:classappend="${user != null} ? 'badge-ok' : ''"
+                      th:text="${user != null} ? 'authenticated' : 'anonymous'"
+                      data-testid="server-auth-state">anonymous</span>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Session attributes</div>
+                    <dl class="small" style="margin:0">
+                        <div class="flex between" style="padding:6px 0;border-bottom:1px solid var(--line)">
+                            <dt class="muted">session id</dt>
+                            <dd class="mono tiny" style="margin:0" th:text="${sessionId}" data-testid="server-session-id">—</dd>
+                        </div>
+                        <div class="flex between" style="padding:6px 0;border-bottom:1px solid var(--line)">
+                            <dt class="muted">user</dt>
+                            <dd style="margin:0" th:text="${user != null} ? ${user} : 'guest'" data-testid="server-user">guest</dd>
+                        </div>
+                        <div class="flex between" style="padding:6px 0">
+                            <dt class="muted">login count</dt>
+                            <dd style="margin:0" th:text="${loginCount != null} ? ${loginCount} : 0" data-testid="server-login-count">0</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Sign in / out</div>
+                    <div class="btn-row">
+                        <a class="btn btn-primary btn-sm" th:href="@{/login}" data-testid="session-login-link">Open login form</a>
+                        <a class="btn btn-sm" th:href="@{/logout}" data-testid="session-logout-link">Log out (invalidate)</a>
+                        <button class="btn btn-sm" type="button" id="reload-session" data-testid="reload-session">Reload page</button>
+                    </div>
+                    <p class="tiny muted mt-12 mb-0">
+                        Credentials: <code>demo</code> / <code>demo</code> (or <code>secret</code>).
+                        Logging out invalidates the session, so the id changes afterwards.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ local --- -->
+        <section class="card section" data-testid="section-local-storage">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Origin storage</span>
+                    <h2>localStorage</h2>
+                    <p>Persists across reloads and tabs. Playwright reads it with <code>page.evaluate()</code>.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="local-clear" data-testid="local-clear">Clear localStorage</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="field">
+                        <label for="local-key">Key</label>
+                        <input class="input" id="local-key" value="playground.theme" data-testid="local-key">
+                    </div>
+                    <div class="field">
+                        <label for="local-value">Value</label>
+                        <input class="input" id="local-value" value="indigo" data-testid="local-value">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-sm btn-primary" type="button" id="local-save" data-testid="local-save">Save</button>
+                        <button class="btn btn-sm" type="button" id="local-read" data-testid="local-read">Read</button>
+                        <button class="btn btn-sm btn-danger" type="button" id="local-remove" data-testid="local-remove">Remove key</button>
+                    </div>
+                    <div class="tiny muted mt-12" id="local-status" data-testid="local-status">No operation yet.</div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Current localStorage</div>
+                    <pre data-testid="local-dump"><code id="local-dump">(empty)</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ---------------------------------------------------------- session --- -->
+        <section class="card section" data-testid="section-session-storage">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Tab storage</span>
+                    <h2>sessionStorage</h2>
+                    <p>Cleared when the tab closes; shared with iframes on the same origin.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="session-clear" data-testid="session-clear">Clear sessionStorage</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="field">
+                        <label for="session-key">Key</label>
+                        <input class="input" id="session-key" value="playground.draft" data-testid="session-key">
+                    </div>
+                    <div class="field">
+                        <label for="session-value">Value</label>
+                        <input class="input" id="session-value" value="unsaved draft" data-testid="session-value">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-sm btn-primary" type="button" id="session-save" data-testid="session-save">Save</button>
+                        <button class="btn btn-sm" type="button" id="session-read" data-testid="session-read">Read</button>
+                    </div>
+                    <div class="tiny muted mt-12" id="session-status" data-testid="session-status">No operation yet.</div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Current sessionStorage</div>
+                    <pre data-testid="session-dump"><code id="session-dump">(empty)</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ cookie --- -->
+        <section class="card section" data-testid="section-cookies">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Cookies</span>
+                    <h2>document.cookie</h2>
+                    <p>Cookie reads are synchronous; writes only apply after the attribute string.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="cookie-clear" data-testid="cookie-clear">Delete playground cookies</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="field">
+                        <label for="cookie-name">Cookie name</label>
+                        <input class="input" id="cookie-name" value="pg_cookie" data-testid="cookie-name">
+                    </div>
+                    <div class="field">
+                        <label for="cookie-value">Cookie value</label>
+                        <input class="input" id="cookie-value" value="tasty" data-testid="cookie-value">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-sm btn-primary" type="button" id="cookie-set" data-testid="cookie-set">Set cookie</button>
+                        <button class="btn btn-sm" type="button" id="cookie-read" data-testid="cookie-read">Read cookies</button>
+                    </div>
+                    <div class="tiny muted mt-12" id="cookie-status" data-testid="cookie-status">No operation yet.</div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Cookie jar visible to JavaScript</div>
+                    <pre data-testid="cookie-dump"><code id="cookie-dump">(no cookies)</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------------- indexeddb --- -->
+        <section class="card section" data-testid="section-indexeddb">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 · Async storage</span>
+                    <h2>IndexedDB</h2>
+                    <p>A tiny key/value store with asynchronous reads and writes.</p>
+                </div>
+                <button class="btn btn-sm" type="button" id="idb-clear" data-testid="idb-clear">Clear store</button>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="field">
+                        <label for="idb-key">Key</label>
+                        <input class="input" id="idb-key" value="run-1042" data-testid="idb-key">
+                    </div>
+                    <div class="field">
+                        <label for="idb-value">Value</label>
+                        <input class="input" id="idb-value" value="failed on checkout total" data-testid="idb-value">
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-sm btn-primary" type="button" id="idb-save" data-testid="idb-save">Save record</button>
+                        <button class="btn btn-sm" type="button" id="idb-read" data-testid="idb-read">Read all</button>
+                    </div>
+                    <div class="tiny muted mt-12" id="idb-status" data-testid="idb-status">No operation yet.</div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Records in <code>playground</code></div>
+                    <ul class="infinite-list" id="idb-list" data-testid="idb-list">
+                        <li><span class="muted">Nothing stored yet.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="note">
+            Playwright tip: storage is origin-scoped, so <code>context.addCookies()</code> and a prepared
+            <code>storageState</code> are the fastest way to start authenticated tests.
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/session.js}"></script>
+</body>
+</html>

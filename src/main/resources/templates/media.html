@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='media')}"></header>
+
+<main class="page" data-testid="media-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Media &amp; files</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · files &amp; media</span>
+            <h1>Uploads, downloads, audio, video &amp; canvas</h1>
+            <p class="lead">
+                Real multipart uploads, blob downloads, clipboard access, media players with custom controls,
+                SVG and canvas graphics, and a screenshot target.
+            </p>
+        </div>
+
+        <!-- -------------------------------------------------------------- upload -->
+        <section class="card section" data-testid="section-upload">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Upload</span>
+                    <h2>File inputs &amp; dropzone</h2>
+                    <p>Files are posted to <code>/api/upload</code> and the JSON echo is shown below.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Single image with preview</div>
+                    <div class="field">
+                        <label for="image-input">Image file</label>
+                        <input id="image-input" type="file" accept="image/*" data-testid="media-image-input">
+                        <span class="hint" id="image-input-name" data-testid="image-input-name">No file selected</span>
+                    </div>
+                    <div id="image-preview-wrap" hidden data-testid="image-preview-wrap">
+                        <img id="image-preview" alt="Selected image preview" style="border-radius:10px;max-height:180px" data-testid="image-preview">
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Dropzone (multiple files, uploads immediately)</div>
+                    <div class="dropzone" id="media-dropzone" role="button" tabindex="0" data-testid="media-dropzone">
+                        <strong>Drop files here</strong>
+                        <span>or click to browse · multiple allowed</span>
+                        <input type="file" id="media-dropzone-input" multiple hidden data-testid="media-dropzone-input">
+                    </div>
+                    <ul class="infinite-list mt-8" id="media-dropped-list" data-testid="media-dropped-list"></ul>
+                </div>
+            </div>
+
+            <div class="demo mt-16">
+                <div class="demo-label">Upload progress</div>
+                <div class="flex between small mb-8"><span id="upload-label" data-testid="upload-label">Ready</span><span class="mono" id="upload-percent">0%</span></div>
+                <div class="progress"><span id="upload-progress" style="width:0%"></span></div>
+                <p class="tiny muted mt-8 mb-0">The bar is optimistic (fetch does not expose upload progress); the JSON below is the real server response.</p>
+            </div>
+
+            <div class="mt-16">
+                <div class="demo-label">Server response</div>
+                <pre data-testid="upload-result" id="upload-result"><code>No upload yet.</code></pre>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ download -->
+        <section class="card section" data-testid="section-download">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Download</span>
+                    <h2>Direct link &amp; blob download</h2>
+                    <p>Two ways to trigger a download; Playwright can wait for the download event in both cases.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Direct anchor</div>
+                    <a class="btn btn-primary" href="/api/download" download="playground-report.txt" data-testid="direct-download">
+                        Download playground-report.txt
+                    </a>
+                    <p class="small muted mt-12 mb-0">Served with <code>Content-Disposition: attachment</code> by Spring.</p>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Fetch → Blob → anchor.click()</div>
+                    <button class="btn" type="button" id="blob-download" data-testid="blob-download">Generate &amp; download</button>
+                    <span class="badge" id="download-status" data-testid="download-status">idle</span>
+                    <p class="small muted mt-12 mb-0">The JavaScript path exercises timing: the anchor is created after the response arrives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ clipboard -->
+        <section class="card section" data-testid="section-clipboard">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Clipboard</span>
+                    <h2>Copy &amp; paste</h2>
+                    <p>Needs a secure context (localhost counts). Playwright can grant clipboard permissions.</p>
+                </div>
+            </div>
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Copy</div>
+                    <div class="flex gap-8 wrap center">
+                        <input class="input" id="copy-value" value="playwright-java-21" style="max-width:240px" data-testid="copy-value">
+                        <button class="btn btn-sm" type="button" id="copy-button" data-testid="copy-button">Copy</button>
+                        <span class="badge" id="copy-status" data-testid="copy-status">idle</span>
+                    </div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Paste into the field</div>
+                    <div class="flex gap-8 wrap center">
+                        <input class="input" id="paste-target" placeholder="Paste here…" style="max-width:240px" data-testid="paste-target">
+                        <button class="btn btn-sm" type="button" id="paste-button" data-testid="paste-button">Read clipboard</button>
+                    </div>
+                    <p class="tiny muted mt-8 mb-0" id="paste-status" data-testid="paste-status">Not read yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------------------- media -->
+        <section class="card section" data-testid="section-media">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Playback</span>
+                    <h2>Audio &amp; video</h2>
+                    <p>Native controls plus external buttons that call the media API.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Video (local mp4 + captions)</div>
+                    <video id="media-video" controls width="100%" poster="/img/poster.svg" preload="metadata"
+                           data-testid="media-video" style="border-radius:10px;background:#0f172a">
+                        <source src="/media/clip.mp4" type="video/mp4">
+                        <track kind="captions" src="/media/captions.vtt" srclang="en" label="English" default>
+                    </video>
+                    <div class="btn-row mt-12">
+                        <button class="btn btn-sm" type="button" id="video-play" data-testid="video-play">Play</button>
+                        <button class="btn btn-sm" type="button" id="video-pause" data-testid="video-pause">Pause</button>
+                        <button class="btn btn-sm" type="button" id="video-mute" data-testid="video-mute">Mute</button>
+                        <span class="badge" id="video-state" data-testid="video-state">paused · 0.0s</span>
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Audio (generated wav)</div>
+                    <audio id="media-audio" controls src="/media/tone.wav" data-testid="media-audio" style="width:100%"></audio>
+                    <div class="btn-row mt-12">
+                        <button class="btn btn-sm" type="button" id="audio-play" data-testid="audio-play">Play tone</button>
+                        <button class="btn btn-sm" type="button" id="audio-pause" data-testid="audio-pause">Pause</button>
+                        <span class="badge" id="audio-state" data-testid="audio-state">paused</span>
+                    </div>
+                    <div class="field mt-12">
+                        <label for="audio-volume">Volume</label>
+                        <input id="audio-volume" type="range" min="0" max="1" step="0.1" value="0.6" data-range-output="#volume-label" data-testid="audio-volume">
+                        <span class="hint"><output id="volume-label">0.6</output></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- graphics -->
+        <section class="card section" data-testid="section-graphics">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 · Graphics</span>
+                    <h2>Canvas &amp; screenshot target</h2>
+                    <p>Draw, download the canvas as PNG, or take an element screenshot of the card.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Canvas</div>
+                    <canvas id="media-canvas" width="420" height="200" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:crosshair" data-testid="media-canvas">
+                        Canvas is not supported.
+                    </canvas>
+                    <div class="btn-row mt-12">
+                        <button class="btn btn-sm btn-primary" type="button" id="media-draw" data-testid="media-draw">Draw chart</button>
+                        <button class="btn btn-sm" type="button" id="media-clear" data-testid="media-clear">Clear</button>
+                        <a class="btn btn-sm" id="canvas-download" download="canvas.png" data-testid="canvas-download">Download PNG</a>
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Screenshot target</div>
+                    <div class="card" id="screenshot-card" data-testid="screenshot-card" style="padding:18px;background:linear-gradient(135deg,#eef2ff,#e0f2fe)">
+                        <div class="flex between center">
+                            <div class="flex gap-12 center">
+                                <span class="avatar avatar-lg">PW</span>
+                                <div>
+                                    <strong>Playwright snapshot</strong>
+                                    <div class="tiny muted">element screenshot target</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-ok">stable</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="grid grid-3">
+                            <div><div class="tiny muted">Tests</div><strong>184</strong></div>
+                            <div><div class="tiny muted">Passed</div><strong>181</strong></div>
+                            <div><div class="tiny muted">Flaky</div><strong>3</strong></div>
+                        </div>
+                    </div>
+                    <p class="tiny muted mt-12 mb-0">Screenshot: <code>page.getByTestId("screenshot-card").screenshot(...)</code>.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-3 mt-16">
+                <figure class="demo" style="margin:0">
+                    <div class="demo-label">Inline SVG</div>
+                    <svg viewBox="0 0 200 110" width="100%" role="img" aria-label="Donut chart" data-testid="media-svg">
+                        <circle cx="100" cy="55" r="42" fill="none" stroke="#e2e8f0" stroke-width="16"/>
+                        <circle cx="100" cy="55" r="42" fill="none" stroke="#4f46e5" stroke-width="16"
+                                stroke-dasharray="180 264" stroke-linecap="round" transform="rotate(-90 100 55)"/>
+                        <text x="100" y="60" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#0f172a">68%</text>
+                    </svg>
+                </figure>
+                <div class="demo">
+                    <div class="demo-label">Object embed</div>
+                    <object data="/frames/editor" type="text/html" width="100%" height="120" style="border:1px solid var(--line);border-radius:8px" data-testid="media-object">
+                        <span class="small">Fallback content</span>
+                    </object>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Picture</div>
+                    <picture>
+                        <source media="(min-width: 1500px)" srcset="/img/lazy-1.svg">
+                        <img src="/img/lazy-2.svg" alt="Gradient artwork" width="220" height="110" style="border-radius:8px;width:100%;height:auto" data-testid="media-picture">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <div class="note">
+            Playwright tips: use <code>setInputFiles(Path)</code> for inputs, <code>waitForDownload()</code> around a click,
+            and <code>context.grantPermissions("clipboard-read", "clipboard-write")</code> before testing copy/paste.
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/widgets.js}"></script>
+<script th:src="@{/js/media.js}"></script>
+</body>
+</html>

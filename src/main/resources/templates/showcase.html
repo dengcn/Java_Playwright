@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='showcase')}"></header>
+
+<main class="page" data-testid="showcase-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/level-1}">Level 1</a><span class="sep">/</span>
+            <a th:href="@{/level-2(module='forms')}">Level 2</a><span class="sep">/</span>
+            <span aria-current="page">Level 3 · Showcase</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Level 3 · the whole catalogue</span>
+            <h1>UI element showcase</h1>
+            <p class="lead">
+                Twenty sections of real, working controls. Every interactive node has a stable
+                <code>data-testid</code>; the header toggle outlines them. Use the index to jump around,
+                or run <code>page.locator("[data-testid]").count()</code> to see how many hooks this page exposes.
+            </p>
+            <div class="flex wrap gap-8 mt-16">
+                <span class="badge badge-brand">20 sections</span>
+                <span class="badge badge-sky">native + custom controls</span>
+                <span class="badge badge-ok">no external assets required</span>
+            </div>
+        </div>
+
+        <div class="layout-toc">
+            <aside class="toc" data-testid="showcase-index">
+                <h2>On this page</h2>
+                <nav aria-label="Showcase sections">
+                    <a href="#typography">01 · Typography</a>
+                    <a href="#links-buttons">02 · Links &amp; buttons</a>
+                    <a href="#form-basics">03 · Form basics</a>
+                    <a href="#form-selection">04 · Selection</a>
+                    <a href="#form-selects">05 · Selects</a>
+                    <a href="#form-validation">06 · Validation</a>
+                    <a href="#tables">07 · Tables</a>
+                    <a href="#alerts-progress">08 · Alerts &amp; progress</a>
+                    <a href="#tabs-accordion">09 · Tabs &amp; accordion</a>
+                    <a href="#cards-layout">10 · Cards &amp; lists</a>
+                    <a href="#overlays">11 · Overlays</a>
+                    <a href="#navigation-widgets">12 · Navigation</a>
+                    <a href="#widgets-advanced">13 · Advanced widgets</a>
+                    <a href="#media-graphics">14 · Graphics</a>
+                    <a href="#embeds">15 · Media &amp; embeds</a>
+                    <a href="#behavior-dynamic">16 · Dynamic DOM</a>
+                    <a href="#behavior-drag">17 · Drag &amp; drop</a>
+                    <a href="#behavior-shadow">18 · Shadow DOM</a>
+                    <a href="#frames-iframes">19 · iFrames</a>
+                    <a href="#misc-native">20 · Native odds &amp; ends</a>
+                </nav>
+            </aside>
+
+            <div>
+
+                <!-- ============================================================ 01 -->
+                <section class="card section" id="typography" data-testid="section-typography">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">01 · Foundations</span>
+                            <h2>Typography &amp; text</h2>
+                            <p>Text locators, inline semantics, lists and block content.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Headings &amp; paragraphs</div>
+                            <div style="font-size:2rem;font-weight:800;letter-spacing:-.03em">Heading level 1</div>
+                            <div style="font-size:1.6rem;font-weight:800">Heading level 2</div>
+                            <div style="font-size:1.3rem;font-weight:750">Heading level 3</div>
+                            <div style="font-size:1.1rem;font-weight:700">Heading level 4</div>
+                            <div style="font-size:1rem;font-weight:700">Heading level 5</div>
+                            <div style="font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Heading level 6</div>
+                            <p class="mt-16 mb-0" data-testid="paragraph">
+                                A regular paragraph with <strong>strong importance</strong>, <em>emphasis</em>,
+                                <u>underline</u>, <s>strikethrough</s>, <del>deleted text</del>, <ins>inserted text</ins>
+                                and <mark>highlighted text</mark>.
+                            </p>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Inline semantics</div>
+                            <p>
+                                Inline <code>code</code>, press <kbd>Ctrl</kbd> + <kbd>K</kbd>,
+                                sample output <samp>BUILD SUCCESS</samp>, a variable
+                                <var>retryCount</var>, H<sub>2</sub>O, E = mc<sup>2</sup>,
+                                <abbr title="Playwright Test Runner">PW</abbr>,
+                                <time datetime="2026-11-25T09:30">25 Nov 2026, 09:30</time>,
+                                <small>small print</small>, <q cite="https://playwright.dev">auto-waiting</q>,
+                                <cite>Playwright docs</cite>, <dfn>locator</dfn>,
+                                <bdi>إيان</bdi>, <bdo dir="rtl">reversed</bdo>,
+                                <ruby>漢<rt>kan</rt></ruby>, a<wbr>very<wbr>long<wbr>word,
+                                <data value="42">forty-two</data>.
+                            </p>
+                            <p class="mb-0">
+                                Jump to <a href="#tables" data-testid="inline-anchor">the table section</a>
+                                or open the <a href="https://playwright.dev/java/" target="_blank" rel="noopener" data-testid="external-link">Playwright Java docs ↗</a>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-3 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">Unordered list</div>
+                            <ul class="mb-0" data-testid="unordered-list">
+                                <li>Locators</li>
+                                <li>Actions
+                                    <ul>
+                                        <li>click</li>
+                                        <li>fill</li>
+                                    </ul>
+                                </li>
+                                <li>Assertions</li>
+                            </ul>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Ordered list</div>
+                            <ol class="mb-0" start="3">
+                                <li value="3">Third</li>
+                                <li>Fourth</li>
+                                <li>Fifth</li>
+                            </ol>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Description list</div>
+                            <dl class="mb-0" style="margin:0">
+                                <dt><strong>Locator</strong></dt>
+                                <dd class="muted">A lazy query for an element.</dd>
+                                <dt><strong>FrameLocator</strong></dt>
+                                <dd class="muted">A scoped query inside a frame.</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="demo mt-16">
+                        <div class="demo-label">Block content</div>
+                        <blockquote cite="https://playwright.dev" style="margin:0 0 14px;padding-left:14px;border-left:3px solid var(--line-strong);color:var(--muted)">
+                            <p class="mb-0">“Playwright waits for actionability checks before performing each action.”</p>
+                        </blockquote>
+                        <pre><code>Locator row = page.getByTestId("row-3");
+assertThat(row).hasText("Grace");</code></pre>
+                        <hr>
+                        <figure style="margin:0">
+                            <svg width="100%" height="60" viewBox="0 0 320 60" role="img" aria-label="Decorative wave">
+                                <path d="M0 40 Q 40 5 80 35 T 160 30 T 240 35 T 320 25" fill="none" stroke="#4f46e5" stroke-width="3"/>
+                            </svg>
+                            <figcaption class="tiny muted">A decorative inline SVG inside a figure.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 02 -->
+                <section class="card section" id="links-buttons" data-testid="section-links-buttons">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">02 · Actions</span>
+                            <h2>Links &amp; buttons</h2>
+                            <p>Native, styled, grouped, disabled and toggle buttons plus every link flavour.</p>
+                        </div>
+                    </div>
+
+                    <div class="demo">
+                        <div class="demo-label">Links</div>
+                        <div class="flex wrap gap-16 center">
+                            <a href="#tables" data-testid="link-anchor">Anchor link</a>
+                            <a href="/api/download" download="playground-report.txt" data-testid="link-download">Download report</a>
+                            <a href="/media" target="_blank" rel="noopener" data-testid="link-blank">Opens a new tab ↗</a>
+                            <a href="mailto:demo@example.com" data-testid="link-mailto">mailto:</a>
+                            <a href="tel:+15551234567" data-testid="link-tel">tel:</a>
+                            <a href="https://playwright.dev" target="_blank" rel="noopener nofollow" data-testid="link-external">External site ↗</a>
+                            <span class="small muted">plain text</span>
+                        </div>
+                    </div>
+
+                    <div class="demo">
+                        <div class="demo-label">Button variants</div>
+                        <div class="btn-row">
+                            <button class="btn btn-primary" type="button" data-testid="btn-primary" data-toast="Primary button clicked" data-toast-type="ok">Primary</button>
+                            <button class="btn" type="button" data-testid="btn-secondary">Secondary</button>
+                            <button class="btn btn-dark" type="button" data-testid="btn-dark">Dark</button>
+                            <button class="btn btn-success" type="button" data-testid="btn-success">Success</button>
+                            <button class="btn btn-danger" type="button" data-testid="btn-danger">Danger</button>
+                            <button class="btn btn-ghost" type="button" data-testid="btn-ghost">Ghost</button>
+                            <button class="btn" type="button" disabled data-testid="btn-disabled">Disabled</button>
+                            <button class="btn btn-primary" type="button" aria-disabled="true" data-testid="btn-aria-disabled">Aria disabled</button>
+                            <button class="btn btn-icon" type="button" aria-label="Settings" data-testid="btn-icon">⚙</button>
+                            <button class="btn btn-sm" type="button" data-testid="btn-small">Small</button>
+                            <button class="btn btn-lg" type="button" data-testid="btn-large">Large</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">Button group &amp; toggle</div>
+                            <div class="btn-group" role="group" aria-label="Text alignment" data-testid="btn-group">
+                                <button class="btn" type="button" data-testid="align-left">Left</button>
+                                <button class="btn" type="button" data-testid="align-center">Center</button>
+                                <button class="btn" type="button" data-testid="align-right">Right</button>
+                            </div>
+                            <div class="flex gap-8 mt-16">
+                                <button class="btn" type="button" id="toggle-bold" data-toggle-pressed aria-pressed="false" data-testid="btn-toggle">
+                                    <b>B</b> Bold (off)
+                                </button>
+                                <div role="button" tabindex="0" class="btn" id="role-button" data-testid="role-button">role="button" div</div>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Submit &amp; reset (real form)</div>
+                            <form action="/form/echo" method="post" class="flex gap-8 wrap center" data-testid="mini-form">
+                                <input class="input input-sm" style="max-width:190px" type="text" name="nickname" value="tester" aria-label="Nickname" data-testid="mini-input">
+                                <button class="btn btn-primary btn-sm" type="submit" data-testid="mini-submit">Submit</button>
+                                <button class="btn btn-sm" type="reset" data-testid="mini-reset">Reset</button>
+                                <button class="btn btn-sm" type="button" data-copy-from="#copy-source" data-testid="copy-btn">Copy</button>
+                            </form>
+                            <div class="code-inline mt-8">Clipboard source: <span id="copy-source">playwright-java</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 03 -->
+                <section class="card section" id="form-basics" data-testid="section-form-basics">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">03 · Inputs</span>
+                            <h2>Form basics</h2>
+                            <p>All native input types, disabled/readonly states and a real server round-trip.</p>
+                        </div>
+                        <span class="badge badge-ok">POST /form/echo</span>
+                    </div>
+
+                    <form id="echo-form" action="/form/echo" method="post" data-testid="echo-form">
+                        <div class="demo">
+                            <div class="demo-label">Text-like inputs</div>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="full-name">Full name <span class="req">*</span></label>
+                                    <input class="input" id="full-name" name="fullName" type="text" placeholder="Ada Lovelace" required autocomplete="name" data-testid="input-name">
+                                    <span class="hint">text · required · autocomplete</span>
+                                </div>
+                                <div class="field">
+                                    <label for="email">Email <span class="req">*</span></label>
+                                    <input class="input" id="email" name="email" type="email" placeholder="ada@example.com" required data-testid="input-email">
+                                    <span class="hint">type=email · browser validation</span>
+                                </div>
+                                <div class="field">
+                                    <label for="password">Password</label>
+                                    <input class="input" id="password" name="password" type="password" value="s3cret!" minlength="6" data-testid="input-password">
+                                    <span class="hint">type=password</span>
+                                </div>
+                                <div class="field">
+                                    <label for="search">Search</label>
+                                    <input class="input" id="search" name="search" type="search" placeholder="Try “locator”" data-testid="input-search">
+                                </div>
+                                <div class="field">
+                                    <label for="website">Website</label>
+                                    <input class="input" id="website" name="website" type="url" placeholder="https://playwright.dev" data-testid="input-url">
+                                </div>
+                                <div class="field">
+                                    <label for="phone">Phone</label>
+                                    <input class="input" id="phone" name="phone" type="tel" pattern="[0-9+() -]{7,20}" placeholder="+1 555 123 4567" data-testid="input-tel">
+                                    <span class="hint">type=tel · pattern</span>
+                                </div>
+                                <div class="field">
+                                    <label for="age">Age</label>
+                                    <input class="input" id="age" name="age" type="number" min="18" max="120" step="1" value="32" data-testid="input-number">
+                                    <span class="hint">number · min/max/step</span>
+                                </div>
+                                <div class="field">
+                                    <label for="quantity">Quantity (small)</label>
+                                    <input class="input input-sm" id="quantity" name="quantity" type="number" value="2" data-testid="input-small">
+                                </div>
+                                <div class="field">
+                                    <label for="readonly-field">Read-only</label>
+                                    <input class="input" id="readonly-field" name="readonlyField" type="text" value="cannot edit me" readonly data-testid="input-readonly">
+                                </div>
+                                <div class="field">
+                                    <label for="disabled-field">Disabled</label>
+                                    <input class="input" id="disabled-field" name="disabledField" type="text" value="disabled value" disabled data-testid="input-disabled">
+                                </div>
+                                <div class="field span-2">
+                                    <label for="notes">Notes</label>
+                                    <textarea class="textarea" id="notes" name="notes" rows="3" placeholder="Multi-line textarea…" data-testid="textarea-notes">Line one
+Line two</textarea>
+                                    <span class="hint">textarea · resizable</span>
+                                </div>
+                            </div>
+                            <input type="hidden" name="hiddenToken" value="token-123" data-testid="input-hidden">
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Date, time &amp; colour</div>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="date">Date</label>
+                                    <input class="input" id="date" name="date" type="date" value="2026-11-25" data-testid="input-date">
+                                </div>
+                                <div class="field">
+                                    <label for="time">Time</label>
+                                    <input class="input" id="time" name="time" type="time" value="09:30" data-testid="input-time">
+                                </div>
+                                <div class="field">
+                                    <label for="datetime">Date &amp; time</label>
+                                    <input class="input" id="datetime" name="datetime" type="datetime-local" value="2026-11-25T09:30" data-testid="input-datetime">
+                                </div>
+                                <div class="field">
+                                    <label for="month">Month</label>
+                                    <input class="input" id="month" name="month" type="month" value="2026-11" data-testid="input-month">
+                                </div>
+                                <div class="field">
+                                    <label for="week">Week</label>
+                                    <input class="input" id="week" name="week" type="week" value="2026-W48" data-testid="input-week">
+                                </div>
+                                <div class="field">
+                                    <label for="colour">Favourite colour</label>
+                                    <div class="flex center gap-8">
+                                        <input id="colour" name="colour" type="color" value="#4f46e5" data-testid="input-color">
+                                        <span class="small muted mono">#4f46e5</span>
+                                    </div>
+                                </div>
+                                <div class="field span-2">
+                                    <label for="volume">Volume <output id="volume-output" for="volume">42</output></label>
+                                    <input id="volume" name="volume" type="range" min="0" max="100" value="42"
+                                           data-range-output="#volume-output" data-testid="input-range">
+                                    <span class="hint">range · output updates live</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Datalist, input group, file</div>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="browser">Browser (datalist)</label>
+                                    <input class="input" id="browser" name="browser" list="browsers" placeholder="Start typing…" data-testid="input-datalist">
+                                    <datalist id="browsers">
+                                        <option value="Chromium"></option>
+                                        <option value="Firefox"></option>
+                                        <option value="WebKit"></option>
+                                    </datalist>
+                                </div>
+                                <div class="field">
+                                    <label for="subdomain">Subdomain (input group)</label>
+                                    <div class="input-group">
+                                        <input class="input" id="subdomain" name="subdomain" value="playwright" data-testid="input-group-field">
+                                        <button class="btn" type="button" data-testid="input-group-button">.example.com</button>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="single-file">Single file</label>
+                                    <input id="single-file" name="singleFile" type="file" accept="image/*,.txt" data-testid="input-file-single">
+                                    <span class="hint" id="single-file-name">No file selected</span>
+                                </div>
+                                <div class="field">
+                                    <label for="multi-file">Multiple files</label>
+                                    <input id="multi-file" name="multiFile" type="file" multiple data-testid="input-file-multiple">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex between center wrap gap-12 mt-16">
+                            <span class="small muted">Required fields: name + email. Submitting goes to the server echo page.</span>
+                            <div class="btn-row">
+                                <button class="btn" type="reset" data-testid="form-reset">Reset</button>
+                                <button class="btn btn-primary" type="submit" data-testid="form-submit">Submit form</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ============================================================ 04 -->
+                <section class="card section" id="form-selection" data-testid="section-form-selection">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">04 · Selection</span>
+                            <h2>Checkboxes, radios &amp; switches</h2>
+                            <p>Grouped controls, disabled states, select-all and an indeterminate checkbox.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <div class="demo">
+                            <div class="demo-label">Checkboxes</div>
+                            <div class="check-list">
+                                <label class="check"><input type="checkbox" name="plan" value="basic" checked data-testid="checkbox-basic"><span>Basic plan<small>checked by default</small></span></label>
+                                <label class="check"><input type="checkbox" name="plan" value="pro" data-testid="checkbox-pro"><span>Pro plan</span></label>
+                                <label class="check"><input type="checkbox" name="plan" value="enterprise" disabled data-testid="checkbox-disabled"><span>Enterprise<small>disabled</small></span></label>
+                                <label class="check"><input type="checkbox" id="indeterminate-box" data-indeterminate data-testid="checkbox-indeterminate"><span>Indeterminate<small>set via JavaScript</small></span></label>
+                            </div>
+                            <hr>
+                            <label class="check"><input type="checkbox" id="select-all-plans" data-testid="checkbox-select-all"><span><strong>Select all plans</strong></span></label>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Radio group</div>
+                            <fieldset style="border:0;padding:0;margin:0">
+                                <legend class="small muted">Billing cycle</legend>
+                                <div class="check-list">
+                                    <label class="check"><input type="radio" name="billing" value="monthly" checked data-testid="radio-monthly"><span>Monthly</span></label>
+                                    <label class="check"><input type="radio" name="billing" value="yearly" data-testid="radio-yearly"><span>Yearly <span class="badge badge-ok">-20%</span></span></label>
+                                    <label class="check"><input type="radio" name="billing" value="lifetime" disabled data-testid="radio-disabled"><span>Lifetime (sold out)</span></label>
+                                </div>
+                            </fieldset>
+                            <div class="note mt-16 small" id="billing-state" data-testid="billing-state">Selected: monthly</div>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Switches</div>
+                            <div style="display:grid;gap:14px">
+                                <label class="switch"><input type="checkbox" checked data-testid="switch-on"><span class="track"></span><span>Notifications <span class="badge badge-ok">on</span></span></label>
+                                <label class="switch"><input type="checkbox" data-testid="switch-off"><span class="track"></span><span>Weekly digest</span></label>
+                                <label class="switch"><input type="checkbox" disabled data-testid="switch-disabled"><span class="track"></span><span class="muted">Disabled</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 05 -->
+                <section class="card section" id="form-selects" data-testid="section-form-selects">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">05 · Dropdowns</span>
+                            <h2>Selects, listboxes &amp; combobox</h2>
+                            <p>Native single/multi selects, optgroups, dependent selects and an ARIA combobox.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/dropdowns}" data-testid="link-dropdown-lab">Full dropdown lab →</a>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Native select</div>
+                            <div class="field">
+                                <label for="role-select">Role</label>
+                                <select class="select" id="role-select" name="role" data-testid="select-role">
+                                    <option value="">Choose a role…</option>
+                                    <optgroup label="Engineering">
+                                        <option value="dev" selected>Developer</option>
+                                        <option value="qa">QA engineer</option>
+                                    </optgroup>
+                                    <optgroup label="Product">
+                                        <option value="pm">Product manager</option>
+                                        <option value="designer" disabled>Designer (disabled)</option>
+                                    </optgroup>
+                                </select>
+                                <span class="hint">optgroup + disabled option</span>
+                            </div>
+                            <div class="field">
+                                <label for="country-select">Country</label>
+                                <select class="select" id="country-select" data-testid="select-country">
+                                    <option value="ca">Canada</option>
+                                    <option value="us">United States</option>
+                                    <option value="de">Germany</option>
+                                </select>
+                            </div>
+                            <div class="field mb-0">
+                                <label for="city-select">City (dependent)</label>
+                                <select class="select" id="city-select" data-testid="select-city">
+                                    <option>Toronto</option>
+                                    <option>Vancouver</option>
+                                </select>
+                                <span class="hint">Changing country repopulates this list.</span>
+                            </div>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Multi-select &amp; listbox</div>
+                            <div class="field">
+                                <label for="skills">Skills (multiple, size=6)</label>
+                                <select class="select" id="skills" name="skills" multiple size="6" data-testid="select-skills">
+                                    <option value="java" selected>Java</option>
+                                    <option value="js">JavaScript</option>
+                                    <option value="ts">TypeScript</option>
+                                    <option value="python">Python</option>
+                                    <option value="sql" selected>SQL</option>
+                                    <option value="bash">Bash</option>
+                                </select>
+                                <span class="hint">Ctrl/Cmd-click for multiple choices.</span>
+                            </div>
+                            <div class="field mb-0">
+                                <label for="priority">Priority (size=1 listbox)</label>
+                                <select class="select" id="priority" size="1" data-testid="select-priority">
+                                    <option>Low</option>
+                                    <option selected>Normal</option>
+                                    <option>High</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">Custom listbox (button + menu)</div>
+                            <div class="menu" data-testid="custom-listbox">
+                                <button class="btn w-full between" type="button" data-menu-trigger aria-haspopup="listbox" aria-expanded="false" data-testid="listbox-trigger">
+                                    <span id="listbox-label">Choose an environment</span><span aria-hidden="true">▾</span>
+                                </button>
+                                <ul class="menu-list w-full" role="listbox" data-testid="listbox-menu">
+                                    <li role="option" tabindex="0" class="menu-item" data-value="local" data-testid="listbox-option-local">Local</li>
+                                    <li role="option" tabindex="0" class="menu-item" data-value="staging" data-testid="listbox-option-staging">Staging</li>
+                                    <li role="option" tabindex="0" class="menu-item" data-value="production" data-testid="listbox-option-production">Production</li>
+                                </ul>
+                                <input type="hidden" id="listbox-value" name="environment">
+                            </div>
+                            <div class="hint mt-8" id="listbox-state" data-testid="listbox-state">No environment selected</div>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">ARIA combobox (static)</div>
+                            <div class="combobox" data-combobox data-options="Argentina|Australia|Canada|France|Germany|India|Japan|United Kingdom|United States" data-testid="combobox-static">
+                                <div class="combobox-input">
+                                    <input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                                           placeholder="Search a country…" autocomplete="off"
+                                           data-combobox-input data-testid="combobox-input">
+                                </div>
+                                <ul class="combo-list" role="listbox" hidden data-combobox-list data-testid="combobox-list"></ul>
+                                <input type="hidden" data-combobox-value name="comboboxCountry">
+                            </div>
+                            <div class="hint mt-8">Keyboard: ↓ ↑ Enter Escape. Options are real <code>role=option</code> nodes.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 06 -->
+                <section class="card section" id="form-validation" data-testid="section-form-validation">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">06 · Validation</span>
+                            <h2>Validation &amp; submit</h2>
+                            <p>HTML5 constraint validation, custom JavaScript errors and a GET-free server echo.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <form id="validation-form" class="demo" novalidate data-testid="validation-form">
+                            <div class="demo-label">Custom validation (novalidate)</div>
+                            <div class="field">
+                                <label for="username">Username <span class="req">*</span></label>
+                                <input class="input" id="username" name="username" type="text" placeholder="min 3 chars, not “admin”" data-testid="validation-username">
+                                <span class="error-text" data-error-for="username" hidden data-testid="error-username">Username is required (min 3 characters, not “admin”).</span>
+                            </div>
+                            <div class="field">
+                                <label for="new-password">Password <span class="req">*</span></label>
+                                <input class="input" id="new-password" name="newPassword" type="password" placeholder="min 8 characters" data-testid="validation-password">
+                                <div class="progress mt-8"><span id="password-strength" style="width:0%"></span></div>
+                                <span class="error-text" data-error-for="newPassword" hidden data-testid="error-password">Password must be at least 8 characters.</span>
+                            </div>
+                            <div class="field">
+                                <label for="confirm-password">Confirm password <span class="req">*</span></label>
+                                <input class="input" id="confirm-password" type="password" placeholder="repeat it" data-testid="validation-confirm">
+                                <span class="error-text" data-error-for="confirm" hidden data-testid="error-confirm">Passwords do not match.</span>
+                            </div>
+                            <div class="field">
+                                <label for="validation-email">Email</label>
+                                <input class="input" id="validation-email" type="email" placeholder="name@example.com" data-testid="validation-email">
+                                <span class="error-text" data-error-for="email" hidden data-testid="error-email">Enter a valid email address.</span>
+                            </div>
+                            <label class="check mb-16"><input type="checkbox" id="terms" data-testid="validation-terms"><span>I accept the terms <span class="req">*</span></span></label>
+                            <span class="error-text mb-8" data-error-for="terms" hidden data-testid="error-terms">You must accept the terms.</span>
+                            <div class="btn-row">
+                                <button class="btn btn-primary" type="submit" data-testid="validation-submit">Create account</button>
+                                <button class="btn" type="reset" data-testid="validation-reset">Reset</button>
+                            </div>
+                            <div class="alert alert-success mt-16" id="validation-success" hidden data-testid="validation-success">
+                                <span class="alert-icon">✓</span><div class="alert-body"><strong>Account created</strong>All custom checks passed.</div>
+                            </div>
+                        </form>
+
+                        <div class="demo">
+                            <div class="demo-label">Native constraint validation</div>
+                            <form id="native-validation-form" data-testid="native-validation-form" novalidate>
+                                <div class="field">
+                                    <label for="zip">ZIP code (required, pattern)</label>
+                                    <input class="input" id="zip" type="text" required pattern="[0-9]{5}" placeholder="12345" data-testid="native-zip">
+                                </div>
+                                <div class="field">
+                                    <label for="native-email">Email (required)</label>
+                                    <input class="input" id="native-email" type="email" required placeholder="name@example.com" data-testid="native-email">
+                                </div>
+                                <div class="field">
+                                    <label for="native-number">Between 1 and 10</label>
+                                    <input class="input" id="native-number" type="number" min="1" max="10" value="11" data-testid="native-number">
+                                </div>
+                                <button class="btn btn-primary" type="submit" data-testid="native-submit">Check validity</button>
+                                <div class="note mt-16 small" id="native-result" data-testid="native-result">Not submitted yet.</div>
+                            </form>
+                            <hr>
+                            <h4 class="small">Server form (echo)</h4>
+                            <form action="/form/echo" method="post" class="grid" style="gap:10px" data-testid="server-form">
+                                <input class="input" name="project" placeholder="Project name" required data-testid="server-project">
+                                <select class="select" name="stack" data-testid="server-stack">
+                                    <option>Java 21</option>
+                                    <option>Spring Boot 4</option>
+                                </select>
+                                <div class="flex gap-12 wrap small">
+                                    <label class="check"><input type="checkbox" name="tags" value="ui" checked> UI</label>
+                                    <label class="check"><input type="checkbox" name="tags" value="api"> API</label>
+                                </div>
+                                <button class="btn btn-primary btn-sm" type="submit" data-testid="server-submit">POST to /form/echo</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 07 -->
+                <section class="card section" id="tables" data-testid="section-tables">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">07 · Data</span>
+                            <h2>Tables</h2>
+                            <p>Sortable headers, selectable rows, badges, editable cells and expandable detail rows.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/tables}" data-testid="link-table-lab">Full tables lab →</a>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="table table-sort" data-sort-table data-testid="table-sortable">
+                            <caption class="sr-only">Team members with sortable columns</caption>
+                            <thead>
+                                <tr>
+                                    <th style="width:34px"><input type="checkbox" id="select-all-rows" aria-label="Select all rows" data-testid="table-select-all"></th>
+                                    <th aria-sort="none"><button type="button" data-sort data-testid="sort-name">Name <span class="arrow">▲▼</span></button></th>
+                                    <th aria-sort="none"><button type="button" data-sort data-testid="sort-role">Role <span class="arrow">▲▼</span></button></th>
+                                    <th aria-sort="none"><button type="button" data-sort data-testid="sort-score">Score <span class="arrow">▲▼</span></button></th>
+                                    <th>Status</th>
+                                    <th class="num">Budget</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-testid="table-row-1">
+                                    <td><input type="checkbox" class="row-check" aria-label="Select Ada" data-testid="row-check-1"></td>
+                                    <td><strong>Ada Lovelace</strong></td>
+                                    <td>Engineer</td>
+                                    <td data-sort-value="98">98</td>
+                                    <td><span class="badge badge-ok"><span class="dot"></span> Active</span></td>
+                                    <td class="num" data-sort-value="1200">$1,200</td>
+                                    <td><button class="btn btn-sm" type="button" data-toast="Opened Ada's profile">View</button></td>
+                                </tr>
+                                <tr data-testid="table-row-2">
+                                    <td><input type="checkbox" class="row-check" aria-label="Select Grace" data-testid="row-check-2"></td>
+                                    <td><strong>Grace Hopper</strong></td>
+                                    <td>Architect</td>
+                                    <td data-sort-value="91">91</td>
+                                    <td><span class="badge badge-warn"><span class="dot"></span> Paused</span></td>
+                                    <td class="num" data-sort-value="2400">$2,400</td>
+                                    <td><button class="btn btn-sm" type="button" data-toast="Opened Grace's profile">View</button></td>
+                                </tr>
+                                <tr data-testid="table-row-3">
+                                    <td><input type="checkbox" class="row-check" aria-label="Select Alan" data-testid="row-check-3"></td>
+                                    <td><strong>Alan Turing</strong></td>
+                                    <td>Researcher</td>
+                                    <td data-sort-value="100">100</td>
+                                    <td><span class="badge badge-ok"><span class="dot"></span> Active</span></td>
+                                    <td class="num" data-sort-value="900">$900</td>
+                                    <td><button class="btn btn-sm" type="button" data-toast="Opened Alan's profile">View</button></td>
+                                </tr>
+                                <tr data-testid="table-row-4">
+                                    <td><input type="checkbox" class="row-check" aria-label="Select Margaret" data-testid="row-check-4"></td>
+                                    <td><strong>Margaret Hamilton</strong></td>
+                                    <td>Lead</td>
+                                    <td data-sort-value="87">87</td>
+                                    <td><span class="badge badge-sky"><span class="dot"></span> Review</span></td>
+                                    <td class="num" data-sort-value="3100">$3,100</td>
+                                    <td><button class="btn btn-sm" type="button" data-toast="Opened Margaret's profile">View</button></td>
+                                </tr>
+                                <tr data-testid="table-row-5">
+                                    <td><input type="checkbox" class="row-check" aria-label="Select Linus" data-testid="row-check-5"></td>
+                                    <td><strong>Linus Torvalds</strong></td>
+                                    <td>Maintainer</td>
+                                    <td data-sort-value="76">76</td>
+                                    <td><span class="badge"><span class="dot"></span> Idle</span></td>
+                                    <td class="num" data-sort-value="1500">$1,500</td>
+                                    <td><button class="btn btn-sm" type="button" data-toast="Opened Linus's profile">View</button></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="5" class="small muted">5 people · <span id="selected-count" data-testid="selected-count">0 selected</span></td>
+                                    <td class="num"><strong>$9,100</strong></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="table-wrap mt-16">
+                        <table class="table table-compact" data-testid="table-expandable">
+                            <thead><tr><th style="width:40px"></th><th>Deployment</th><th>Environment</th><th>Commit</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><button class="row-toggle" type="button" aria-expanded="false" data-expand="detail-1" data-testid="expand-1">▸</button></td>
+                                    <td>Release 4.1</td><td>Production</td><td class="mono tiny">a1b2c3d</td>
+                                </tr>
+                                <tr class="row-detail" id="detail-1" hidden>
+                                    <td></td>
+                                    <td colspan="3" class="small">Deployed 2 hours ago by <strong>ada</strong> · 14 checks passed · <a href="#tables">view logs</a></td>
+                                </tr>
+                                <tr>
+                                    <td><button class="row-toggle" type="button" aria-expanded="false" data-expand="detail-2" data-testid="expand-2">▸</button></td>
+                                    <td>Release 4.2-rc1</td><td>Staging</td><td class="mono tiny">e4f5g6h</td>
+                                </tr>
+                                <tr class="row-detail" id="detail-2" hidden>
+                                    <td></td>
+                                    <td colspan="3" class="small">Rolling out · 3 smoke tests pending</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 08 -->
+                <section class="card section" id="alerts-progress" data-testid="section-alerts-progress">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">08 · Feedback</span>
+                            <h2>Alerts, badges, progress &amp; toasts</h2>
+                            <p>Dismissible banners, status chips, meters and non-blocking notifications.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Alerts</div>
+                            <div style="display:grid;gap:8px">
+                                <div class="alert alert-info" data-testid="alert-info"><span class="alert-icon">i</span><div class="alert-body"><strong>Heads up</strong>Informational message.</div><button class="alert-close" data-dismiss="alert" aria-label="Dismiss info alert" data-testid="alert-close-info">×</button></div>
+                                <div class="alert alert-success" data-testid="alert-success"><span class="alert-icon">✓</span><div class="alert-body"><strong>Saved</strong>Your changes were stored.</div><button class="alert-close" data-dismiss="alert" aria-label="Dismiss success alert">×</button></div>
+                                <div class="alert alert-warning" data-testid="alert-warning"><span class="alert-icon">!</span><div class="alert-body"><strong>Careful</strong>Quota almost reached.</div></div>
+                                <div class="alert alert-danger" data-testid="alert-danger"><span class="alert-icon">×</span><div class="alert-body"><strong>Failed</strong>The request returned 500.</div><button class="alert-close" data-dismiss="alert" aria-label="Dismiss danger alert">×</button></div>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Badges &amp; status</div>
+                            <div class="flex wrap gap-8 mb-16">
+                                <span class="badge">default</span>
+                                <span class="badge badge-brand">brand</span>
+                                <span class="badge badge-ok">success</span>
+                                <span class="badge badge-warn">warning</span>
+                                <span class="badge badge-danger">danger</span>
+                                <span class="badge badge-sky"><span class="dot"></span> live</span>
+                                <span class="avatar">AL</span>
+                                <span class="avatar-stack"><span class="avatar">AL</span><span class="avatar">GH</span><span class="avatar">AT</span></span>
+                            </div>
+                            <div class="demo-label">Progress</div>
+                            <div style="display:grid;gap:12px">
+                                <div><div class="flex between small mb-8"><span>Upload</span><span class="mono">45%</span></div><div class="progress"><span style="width:45%"></span></div></div>
+                                <div><div class="flex between small mb-8"><span>Coverage</span><span class="mono">82%</span></div><div class="progress progress-ok"><span style="width:82%"></span></div></div>
+                                <div><div class="flex between small mb-8"><span>Quota</span><span class="mono">93%</span></div><div class="progress progress-warn"><span style="width:93%"></span></div></div>
+                                <div class="flex gap-12 wrap center">
+                                    <span class="spinner" role="status" aria-label="Loading"></span>
+                                    <span class="spinner spinner-lg" role="status" aria-label="Loading large"></span>
+                                    <button class="btn btn-sm" type="button" data-toast="Toast from the showcase!" data-toast-type="ok" data-testid="toast-trigger">Show toast</button>
+                                    <button class="btn btn-sm" type="button" id="animate-progress" data-testid="animate-progress">Animate progress</button>
+                                </div>
+                                <div class="skeleton-card mt-8"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+                                <div class="flex gap-16 center">
+                                    <label class="small muted" for="disk-meter">Disk</label>
+                                    <meter id="disk-meter" min="0" max="100" low="30" high="80" optimum="20" value="62" data-testid="meter-disk">62%</meter>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 09 -->
+                <section class="card section" id="tabs-accordion" data-testid="section-tabs-accordion">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">09 · Disclosure</span>
+                            <h2>Tabs, accordion &amp; collapse</h2>
+                            <p>ARIA tabs with arrow-key support, pill tabs, nested details and a manual collapse.</p>
+                        </div>
+                    </div>
+
+                    <div data-tabs data-testid="tabs-demo">
+                        <div class="tabs" role="tablist" aria-label="Account tabs">
+                            <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-testid="tab-overview">Overview</button>
+                            <button class="tab" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" data-testid="tab-settings">Settings</button>
+                            <button class="tab" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" data-testid="tab-billing">Billing</button>
+                        </div>
+                        <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-testid="panel-overview">
+                            <h3>Overview</h3>
+                            <p class="small muted mb-0">Visible panel. The other two are <code>hidden</code>, so Playwright's visibility assertions can prove the switch.</p>
+                        </div>
+                        <div class="tab-panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden data-testid="panel-settings">
+                            <h3>Settings</h3>
+                            <div class="field" style="max-width:320px">
+                                <label for="tab-display-name">Display name</label>
+                                <input class="input" id="tab-display-name" value="Ada" data-testid="tab-display-name">
+                            </div>
+                            <label class="switch"><input type="checkbox" checked data-testid="tab-notifications"><span class="track"></span><span>Email notifications</span></label>
+                        </div>
+                        <div class="tab-panel" id="panel-billing" role="tabpanel" aria-labelledby="tab-billing" hidden data-testid="panel-billing">
+                            <h3>Billing</h3>
+                            <p class="small muted">No payment method on file.</p>
+                            <button class="btn btn-primary btn-sm" type="button" data-toast="Billing flow would open here">Add card</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt-24">
+                        <div class="demo">
+                            <div class="demo-label">Pill tabs</div>
+                            <div data-tabs>
+                                <div class="pill-tabs" role="tablist" aria-label="Filter">
+                                    <button class="tab" role="tab" id="pill-all" aria-controls="pill-panel-all" aria-selected="true" data-testid="pill-all">All</button>
+                                    <button class="tab" role="tab" id="pill-open" aria-controls="pill-panel-open" aria-selected="false" data-testid="pill-open">Open</button>
+                                    <button class="tab" role="tab" id="pill-done" aria-controls="pill-panel-done" aria-selected="false" data-testid="pill-done">Done</button>
+                                </div>
+                                <div class="tab-panel" id="pill-panel-all" role="tabpanel" aria-labelledby="pill-all">All items (12)</div>
+                                <div class="tab-panel" id="pill-panel-open" role="tabpanel" aria-labelledby="pill-open" hidden>Open items (5)</div>
+                                <div class="tab-panel" id="pill-panel-done" role="tabpanel" aria-labelledby="pill-done" hidden>Done items (7)</div>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Accordion (details/summary)</div>
+                            <div class="accordion" data-testid="accordion">
+                                <details open>
+                                    <summary data-testid="acc-summary-1">What is auto-waiting?</summary>
+                                    <div class="acc-body">Playwright checks actionability before acting, so most sleeps are unnecessary.</div>
+                                </details>
+                                <details>
+                                    <summary data-testid="acc-summary-2">How do I debug a locator?</summary>
+                                    <div class="acc-body">Use <code>PWDEBUG=1</code> or the Playwright Inspector, then try <code>page.locator(selector).highlight()</code>.</div>
+                                </details>
+                                <details>
+                                    <summary data-testid="acc-summary-3">Nested accordion</summary>
+                                    <div class="acc-body">
+                                        <details>
+                                            <summary>Inside the second item</summary>
+                                            <div class="acc-body">Nested summary elements expand independently.</div>
+                                        </details>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo mt-16">
+                        <div class="demo-label">Manual collapse</div>
+                        <button class="btn btn-sm" type="button" id="collapse-toggle" aria-expanded="false" aria-controls="collapse-body" data-testid="collapse-toggle">Show advanced options</button>
+                        <div id="collapse-body" hidden class="mt-16" data-testid="collapse-body">
+                            <div class="field" style="max-width:300px">
+                                <label for="collapse-token">API token</label>
+                                <input class="input" id="collapse-token" value="tok_live_123" data-testid="collapse-token">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 10 -->
+                <section class="card section" id="cards-layout" data-testid="section-cards-layout">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">10 · Layout</span>
+                            <h2>Cards, lists &amp; media objects</h2>
+                            <p>Repeated cards (filterable by text), list groups, avatars, chips and definition blocks.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <article class="card" style="padding:0;overflow:hidden" data-testid="card-1">
+                            <div style="height:86px;background:linear-gradient(120deg,#4f46e5,#0ea5e9)"></div>
+                            <div style="padding:16px">
+                                <span class="badge badge-brand mb-8">Guide</span>
+                                <h3 class="mb-8">Locator strategies</h3>
+                                <p class="small muted">Prefer user-facing locators: test id, role, label, then CSS.</p>
+                                <a class="small" href="#links-buttons">Read more →</a>
+                            </div>
+                        </article>
+                        <article class="card" style="padding:0;overflow:hidden" data-testid="card-2">
+                            <div style="height:86px;background:linear-gradient(120deg,#7c3aed,#ec4899)"></div>
+                            <div style="padding:16px">
+                                <span class="badge badge-warn mb-8">Deep dive</span>
+                                <h3 class="mb-8">Frames in frames</h3>
+                                <p class="small muted">Three levels of iframe plus a legacy frameset to practise switching.</p>
+                                <a class="small" th:href="@{/iframes}">Open frame lab →</a>
+                            </div>
+                        </article>
+                        <article class="card" style="padding:0;overflow:hidden" data-testid="card-3">
+                            <div style="height:86px;background:linear-gradient(120deg,#0ea5e9,#22c55e)"></div>
+                            <div style="padding:16px">
+                                <span class="badge badge-ok mb-8">Reference</span>
+                                <h3 class="mb-8">Assertions</h3>
+                                <p class="small muted">Web-first assertions retry until the condition matches or times out.</p>
+                                <a class="small" href="#alerts-progress">See feedback →</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="grid grid-2 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">Media object + list group</div>
+                            <div class="flex gap-12 center mb-16">
+                                <span class="avatar avatar-lg">GH</span>
+                                <div>
+                                    <strong>Grace Hopper</strong>
+                                    <div class="small muted">Compiler pioneer · joined 1952</div>
+                                </div>
+                                <button class="btn btn-sm" style="margin-left:auto" type="button" data-toast="Following Grace">Follow</button>
+                            </div>
+                            <div class="panel" style="overflow:hidden">
+                                <div class="panel-body" style="padding:0">
+                                    <div class="flex between center" style="padding:10px 14px;border-bottom:1px solid var(--line)"><span class="small">Inbox</span><span class="badge badge-brand">3</span></div>
+                                    <div style="padding:10px 14px;border-bottom:1px solid var(--line)" class="small">Deployment finished</div>
+                                    <div style="padding:10px 14px;border-bottom:1px solid var(--line)" class="small">New comment on PR #42</div>
+                                    <div style="padding:10px 14px" class="small muted">Weekly digest</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Chips &amp; tags</div>
+                            <div class="flex wrap gap-8" data-testid="static-chips">
+                                <span class="chip">Java <button type="button" aria-label="Remove Java">×</button></span>
+                                <span class="chip">Playwright <button type="button" aria-label="Remove Playwright">×</button></span>
+                                <span class="chip">Spring <button type="button" aria-label="Remove Spring">×</button></span>
+                            </div>
+                            <div class="demo-label mt-24">Tag input</div>
+                            <div class="chip-input" data-tags data-testid="tag-input">
+                                <span class="chip" data-value="ui">ui <button type="button" aria-label="Remove ui">×</button></span>
+                                <input type="text" data-tags-input placeholder="Add a tag, press Enter…" data-testid="tag-input-field">
+                            </div>
+                            <div class="hint mt-8">Enter adds a chip · Backspace removes the last one.</div>
+                            <div class="demo-label mt-24">Definition block</div>
+                            <dl style="margin:0" class="small">
+                                <div class="flex between" style="padding:5px 0;border-bottom:1px solid var(--line)"><dt class="muted">Test runner</dt><dd style="margin:0"><strong>Playwright</strong></dd></div>
+                                <div class="flex between" style="padding:5px 0;border-bottom:1px solid var(--line)"><dt class="muted">Language</dt><dd style="margin:0"><strong>Java 21</strong></dd></div>
+                                <div class="flex between" style="padding:5px 0"><dt class="muted">Base URL</dt><dd style="margin:0" class="mono">localhost:8080</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 11 -->
+                <section class="card section" id="overlays" data-testid="section-overlays">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">11 · Overlays</span>
+                            <h2>Tooltips, popovers, menus, modals &amp; drawers</h2>
+                            <p>Hover-driven and click-driven overlays, plus nested dialogs and focus handling.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/layers}" data-testid="link-layer-lab">Layer lab →</a>
+                    </div>
+
+                    <div class="flex wrap gap-16">
+                        <div class="demo">
+                            <div class="demo-label">Hover tooltips</div>
+                            <div class="flex gap-12 wrap">
+                                <button class="btn tip" data-tip="This tooltip appears on hover" data-testid="tooltip-top">Hover me</button>
+                                <button class="btn tip tip-right" data-tip="Tooltip on the right" data-testid="tooltip-right">Right tooltip</button>
+                                <span class="badge tip" data-tip="Badges can have tooltips too" tabindex="0" data-testid="tooltip-badge">Focusable badge</span>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Popover (click)</div>
+                            <div class="popover-wrap">
+                                <button class="btn" type="button" data-popover-toggle="pop-demo" aria-expanded="false" data-testid="popover-trigger">Show popover</button>
+                                <div class="popover" id="pop-demo" data-testid="popover-panel">
+                                    <h4>Popover content</h4>
+                                    <p class="small muted">Rendered in the DOM at all times, shown with a class. Good for testing visibility vs. attachment.</p>
+                                    <button class="btn btn-sm" type="button" data-toast="Action inside popover">Do something</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Click menu</div>
+                            <div class="menu">
+                                <button class="btn" type="button" data-menu-trigger aria-expanded="false" data-testid="menu-trigger">Actions ▾</button>
+                                <ul class="menu-list" data-testid="menu-list">
+                                    <li class="menu-title">Document</li>
+                                    <li><button class="menu-item" type="button" data-testid="menu-edit">Edit <span class="shortcut">Ctrl+E</span></button></li>
+                                    <li><button class="menu-item" type="button" data-testid="menu-duplicate">Duplicate</button></li>
+                                    <li><button class="menu-item" type="button" data-testid="menu-archive">Archive</button></li>
+                                    <li class="menu-sep"></li>
+                                    <li><button class="menu-item" type="button" style="color:var(--danger)" data-testid="menu-delete">Delete</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo mt-16">
+                        <div class="demo-label">Modal, nested modal, drawer &amp; native dialog</div>
+                        <div class="btn-row">
+                            <button class="btn btn-primary" type="button" data-open-modal="modal-basic" data-testid="open-modal-basic">Open modal</button>
+                            <button class="btn" type="button" data-open-drawer="drawer-demo" data-testid="open-drawer">Open drawer</button>
+                            <button class="btn" type="button" id="open-native-dialog" data-testid="open-native-dialog">Open native &lt;dialog&gt;</button>
+                            <button class="btn" type="button" data-open-modal="modal-form" data-testid="open-modal-form">Modal with form</button>
+                        </div>
+                        <p class="tiny muted mb-0 mt-8">Press <kbd>Escape</kbd> to close the topmost layer; focus returns to the trigger.</p>
+                    </div>
+
+                    <div class="event-log mt-16" data-testid="event-log">
+                        <div data-log-body></div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 12 -->
+                <section class="card section" id="navigation-widgets" data-testid="section-navigation-widgets">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">12 · Navigation</span>
+                            <h2>Breadcrumbs, pagination, steps &amp; trees</h2>
+                            <p>Small navigation widgets with current-state and disabled states.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Breadcrumb &amp; pagination</div>
+                            <nav class="breadcrumb-nav" aria-label="Example breadcrumb">
+                                <a href="#typography">Docs</a><span>/</span>
+                                <a href="#links-buttons">Components</a><span>/</span>
+                                <span aria-current="page">Pagination</span>
+                            </nav>
+                            <div class="pagination" data-testid="pagination">
+                                <button class="page-btn" type="button" data-page="prev" aria-label="Previous page" disabled>‹</button>
+                                <button class="page-btn" type="button" data-page="1" aria-current="page" data-testid="page-1">1</button>
+                                <button class="page-btn" type="button" data-page="2" data-testid="page-2">2</button>
+                                <button class="page-btn" type="button" data-page="3" data-testid="page-3">3</button>
+                                <span class="muted small" style="padding:0 4px">…</span>
+                                <button class="page-btn" type="button" data-page="8" data-testid="page-8">8</button>
+                                <button class="page-btn" type="button" data-page="next" aria-label="Next page" data-testid="page-next">›</button>
+                            </div>
+                            <div class="note mt-12 small" id="pagination-status" data-testid="pagination-status">Showing page 1 of 8</div>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Steps</div>
+                            <div class="steps" data-testid="steps">
+                                <div class="step is-done"><strong>Cart</strong><div class="tiny">2 items</div></div>
+                                <div class="step is-done"><strong>Address</strong><div class="tiny">Toronto</div></div>
+                                <div class="step is-active"><strong>Payment</strong><div class="tiny">Current step</div></div>
+                                <div class="step"><strong>Review</strong><div class="tiny">Last step</div></div>
+                            </div>
+                            <div class="btn-row mt-16">
+                                <button class="btn btn-sm" type="button" id="step-back" data-testid="step-back">Back</button>
+                                <button class="btn btn-primary btn-sm" type="button" id="step-next" data-testid="step-next">Next step</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">Tree view</div>
+                            <ul class="tree" data-testid="tree">
+                                <li>
+                                    <details open>
+                                        <summary>src</summary>
+                                        <ul>
+                                            <li><a href="#typography">main</a></li>
+                                            <li><a href="#form-basics">test</a></li>
+                                            <li>
+                                                <details>
+                                                    <summary>resources</summary>
+                                                    <ul>
+                                                        <li><a href="#tables">application.properties</a></li>
+                                                        <li><a href="#frames-iframes">templates</a></li>
+                                                    </ul>
+                                                </details>
+                                            </li>
+                                        </ul>
+                                    </details>
+                                </li>
+                                <li><a href="#typography">pom.xml</a></li>
+                                <li><a href="#typography">README.md</a></li>
+                            </ul>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Skip link &amp; back-to-top</div>
+                            <p class="small muted">A skip link is the first focusable element on accessible pages. This demo keeps one inline:</p>
+                            <a class="btn btn-sm" href="#typography" data-testid="skip-target">Skip to typography</a>
+                            <a class="btn btn-sm" href="#showcase-page" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" data-testid="back-to-top">↑ Back to top</a>
+                            <div class="divider"></div>
+                            <div class="flex wrap gap-8">
+                                <span class="badge badge-brand">aria-current</span>
+                                <span class="badge">disabled="disabled"</span>
+                                <span class="badge">tabindex="-1"</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 13 -->
+                <section class="card section" id="widgets-advanced" data-testid="section-widgets-advanced">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">13 · Composite widgets</span>
+                            <h2>Advanced widgets</h2>
+                            <p>Combobox with remote data, tags, rating, stepper, calendar, transfer list and clipboard.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Remote combobox (fetch)</div>
+                            <div class="combobox" data-combobox data-url="/api/autocomplete" data-query-param="q" data-testid="combobox-remote">
+                                <div class="combobox-input">
+                                    <input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+                                           placeholder="Type “ca”…" autocomplete="off"
+                                           data-combobox-input data-testid="remote-combobox-input">
+                                </div>
+                                <ul class="combo-list" role="listbox" hidden data-combobox-list data-testid="remote-combobox-list"></ul>
+                            </div>
+                            <div class="hint mt-8">Debounced request to <code>/api/autocomplete</code>; the list appears asynchronously.</div>
+
+                            <div class="demo-label mt-24">Rating</div>
+                            <div class="rating" data-rating data-value="3" data-testid="rating">
+                                <button type="button" aria-label="1 star" data-testid="star-1">★</button>
+                                <button type="button" aria-label="2 stars" data-testid="star-2">★</button>
+                                <button type="button" aria-label="3 stars" data-testid="star-3">★</button>
+                                <button type="button" aria-label="4 stars" data-testid="star-4">★</button>
+                                <button type="button" aria-label="5 stars" data-testid="star-5">★</button>
+                                <span class="small muted" style="font-size:12px;align-self:center" data-rating-value>3.0</span>
+                            </div>
+
+                            <div class="demo-label mt-24">Stepper</div>
+                            <div class="stepper" data-stepper data-testid="stepper">
+                                <button type="button" data-step="-1" aria-label="Decrease" data-testid="stepper-minus">−</button>
+                                <input type="number" value="3" min="1" max="9" aria-label="Ticket count" data-testid="stepper-input">
+                                <button type="button" data-step="1" aria-label="Increase" data-testid="stepper-plus">+</button>
+                            </div>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Calendar (custom)</div>
+                            <div class="calendar" data-calendar data-testid="calendar">
+                                <div class="calendar-head">
+                                    <button type="button" data-cal-prev aria-label="Previous month" data-testid="cal-prev">‹</button>
+                                    <strong class="small" data-cal-title>November 2026</strong>
+                                    <button type="button" data-cal-next aria-label="Next month" data-testid="cal-next">›</button>
+                                </div>
+                                <div class="calendar-grid" data-cal-grid></div>
+                                <div class="tiny muted mt-8" data-cal-selected>No date selected</div>
+                            </div>
+
+                            <div class="demo-label mt-24">Clipboard</div>
+                            <div class="flex gap-8 wrap center">
+                                <input class="input input-sm" id="clipboard-text" value="copied-from-input" style="max-width:200px" data-testid="clipboard-input">
+                                <button class="btn btn-sm" type="button" data-copy-from="#clipboard-text" data-testid="clipboard-copy">Copy value</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo mt-16">
+                        <div class="demo-label">Transfer list</div>
+                        <div data-transfer data-testid="transfer-list">
+                        <div class="grid grid-2" style="align-items:center">
+                            <div>
+                                <label class="label" for="transfer-source">Available</label>
+                                <select multiple size="6" class="select" id="transfer-source" data-transfer-source data-testid="transfer-source">
+                                    <option>Java</option>
+                                    <option>TypeScript</option>
+                                    <option>Python</option>
+                                    <option>SQL</option>
+                                    <option>Docker</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="label" for="transfer-target">Chosen</label>
+                                <select multiple size="6" class="select" id="transfer-target" data-transfer-target data-testid="transfer-target">
+                                    <option>Playwright</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="btn-row mt-12">
+                            <button class="btn btn-sm" type="button" data-transfer-add data-testid="transfer-add">Add selected →</button>
+                            <button class="btn btn-sm" type="button" data-transfer-remove data-testid="transfer-remove">← Remove selected</button>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 14 -->
+                <section class="card section" id="media-graphics" data-testid="section-media-graphics">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">14 · Graphics</span>
+                            <h2>Images, SVG &amp; canvas</h2>
+                            <p>Accessible inline SVG, bitmap images, figure captions and a scripted canvas.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/media}" data-testid="link-media-lab">Media lab →</a>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Inline SVG chart</div>
+                            <svg viewBox="0 0 360 160" width="100%" role="img" aria-labelledby="chart-title chart-desc" data-testid="svg-chart">
+                                <title id="chart-title">Test results by day</title>
+                                <desc id="chart-desc">Bars showing 12, 18, 9, 22 and 26 passing tests from Monday to Friday.</desc>
+                                <line x1="30" y1="130" x2="345" y2="130" stroke="#cbd5e1"/>
+                                <g fill="#4f46e5">
+                                    <rect x="55" y="70" width="34" height="60" rx="5"/>
+                                    <rect x="115" y="40" width="34" height="90" rx="5"/>
+                                    <rect x="175" y="85" width="34" height="45" rx="5"/>
+                                    <rect x="235" y="25" width="34" height="105" rx="5"/>
+                                    <rect x="295" y="10" width="34" height="120" rx="5" fill="#0ea5e9"/>
+                                </g>
+                                <g fill="#64748b" font-size="10" text-anchor="middle">
+                                    <text x="72" y="146">Mon</text><text x="132" y="146">Tue</text>
+                                    <text x="192" y="146">Wed</text><text x="252" y="146">Thu</text><text x="312" y="146">Fri</text>
+                                </g>
+                            </svg>
+                            <p class="tiny muted mb-0">SVG is part of the DOM — Playwright can assert <code>svg title</code> and individual rects.</p>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Canvas (click to draw)</div>
+                            <canvas id="demo-canvas" width="360" height="160" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:crosshair" data-testid="canvas">
+                                Your browser does not support canvas.
+                            </canvas>
+                            <div class="btn-row mt-12">
+                                <button class="btn btn-sm" type="button" id="canvas-draw" data-testid="canvas-draw">Draw sample</button>
+                                <button class="btn btn-sm" type="button" id="canvas-clear" data-testid="canvas-clear">Clear</button>
+                                <span class="tiny muted">Canvas pixels are not in the DOM — use screenshots.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-3 mt-16">
+                        <figure class="demo" style="margin:0">
+                            <div class="demo-label">Image</div>
+                            <img src="/img/abstract-1.svg" width="240" height="130" alt="Abstract indigo waves" style="border-radius:8px" data-testid="image-abstract">
+                            <figcaption class="tiny muted mt-8">img · alt text</figcaption>
+                        </figure>
+                        <figure class="demo" style="margin:0">
+                            <div class="demo-label">Picture</div>
+                            <picture>
+                                <source media="(min-width: 2000px)" srcset="/img/abstract-2.svg">
+                                <img src="/img/abstract-2.svg" width="240" height="130" alt="Abstract sky gradient" style="border-radius:8px" data-testid="image-picture">
+                            </picture>
+                            <figcaption class="tiny muted mt-8">picture · source · img</figcaption>
+                        </figure>
+                        <div class="demo">
+                            <div class="demo-label">Avatar &amp; icon</div>
+                            <div class="flex gap-12 center">
+                                <span class="avatar avatar-lg">PW</span>
+                                <svg width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Check icon"><circle cx="12" cy="12" r="11" fill="#dcfce7"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/></svg>
+                                <span class="badge badge-ok">accessible</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 15 -->
+                <section class="card section" id="embeds" data-testid="section-embeds">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">15 · Embeds</span>
+                            <h2>Media &amp; embedded documents</h2>
+                            <p>Video, audio, object/embed, image maps and a responsive picture element.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Video</div>
+                            <video controls width="100%" poster="/img/poster.svg" preload="metadata" data-testid="video-player" style="border-radius:10px;background:#0f172a">
+                                <source src="/media/clip.mp4" type="video/mp4">
+                                <track kind="captions" src="/media/captions.vtt" srclang="en" label="English">
+                                Your browser does not support video.
+                            </video>
+                            <p class="tiny muted mt-8">Native controls; test play/pause via <code>video.evaluate("el =&gt; el.play()")</code> or the controls' accessible names.</p>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Audio</div>
+                            <audio controls src="/media/tone.wav" data-testid="audio-player" style="width:100%">Your browser does not support audio.</audio>
+                            <div class="divider"></div>
+                            <div class="demo-label">Embedded iframe</div>
+                            <iframe th:src="@{/frames/editor}" title="Embedded editor" width="100%" height="130" style="border:1px solid var(--line);border-radius:10px" data-testid="embedded-iframe"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">&lt;object&gt; document</div>
+                            <object data="/frames/form" type="text/html" width="100%" height="170" style="border:1px solid var(--line);border-radius:10px" data-testid="object-embed">
+                                <p class="small">Object fallback content.</p>
+                            </object>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Image map</div>
+                            <img src="/img/map.svg" width="320" height="140" alt="Diagram with two clickable regions" usemap="#demo-map" style="border-radius:8px" data-testid="image-map">
+                            <map name="demo-map">
+                                <area shape="rect" coords="10,40,145,110" href="#form-basics" alt="Forms area" data-testid="map-forms">
+                                <area shape="circle" coords="240,75,45" href="#tables" alt="Tables area" data-testid="map-tables">
+                            </map>
+                            <p class="tiny muted mt-8">area · usemap · shape coords</p>
+                            <div class="demo-label mt-16">&lt;embed&gt;</div>
+                            <embed src="/img/abstract-2.svg" type="image/svg+xml" width="150" height="80" data-testid="embed-svg">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 16 -->
+                <section class="card section" id="behavior-dynamic" data-testid="section-behavior-dynamic">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">16 · Time</span>
+                            <h2>Dynamic DOM &amp; async content</h2>
+                            <p>Delayed nodes, polling, skeletons, lazy loading and elements that remove themselves.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/dynamic}" data-testid="link-dynamic-lab">Dynamic lab →</a>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Delayed result (1.2s)</div>
+                            <button class="btn btn-primary" type="button" id="load-delayed" data-testid="load-delayed">
+                                <span class="spinner" id="load-delayed-spinner" hidden></span>
+                                Load result
+                            </button>
+                            <div id="load-delayed-result" class="note mt-16" hidden data-testid="delayed-result">
+                                Loaded asynchronously at <span class="mono" data-loaded-at>—</span>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Add / remove nodes</div>
+                            <div class="flex gap-8 wrap">
+                                <button class="btn btn-sm" type="button" id="add-item" data-testid="add-item">Add item</button>
+                                <button class="btn btn-sm" type="button" id="remove-item" data-testid="remove-item">Remove last</button>
+                                <button class="btn btn-sm" type="button" id="add-ephemeral" data-testid="add-ephemeral">Add self-destructing</button>
+                            </div>
+                            <ul class="infinite-list mt-12" id="dynamic-list" data-testid="dynamic-list">
+                                <li><span>Item 1</span><span class="badge badge-ok">stable</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2 mt-16">
+                        <div class="demo">
+                            <div class="demo-label">Skeleton → content</div>
+                            <div id="skeleton-demo" class="skeleton-card" data-testid="skeleton-demo">
+                                <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+                            </div>
+                            <button class="btn btn-sm mt-12" type="button" id="swap-skeleton" data-testid="swap-skeleton">Resolve skeleton</button>
+                            <div id="skeleton-real" hidden class="small" data-testid="skeleton-real">
+                                <strong>Real content</strong>
+                                <p class="muted mb-0">The skeleton was replaced after the request finished.</p>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Polling (every 1s)</div>
+                            <div class="flex gap-8 center wrap">
+                                <button class="btn btn-sm" type="button" id="poll-start" data-testid="poll-start">Start polling</button>
+                                <button class="btn btn-sm" type="button" id="poll-stop" data-testid="poll-stop">Stop</button>
+                                <span class="badge" id="poll-status" data-testid="poll-status">idle</span>
+                            </div>
+                            <div class="code-inline mt-8" id="poll-output" data-testid="poll-output">No polls yet.</div>
+                            <div class="divider"></div>
+                            <div class="demo-label">Element that disappears</div>
+                            <button class="btn btn-sm" type="button" id="spawn-vanishing" data-testid="spawn-vanishing">Spawn for 3s</button>
+                            <div id="vanishing-area" class="mt-8"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 17 -->
+                <section class="card section" id="behavior-drag" data-testid="section-behavior-drag">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">17 · Pointer</span>
+                            <h2>Drag, drop &amp; sortable lists</h2>
+                            <p>HTML5 drag events that Playwright's <code>dragTo</code> can drive, plus a sortable list.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/interactions}" data-testid="link-drag-lab">Interaction lab →</a>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">Drag chips into the zone</div>
+                            <div class="flex gap-8 wrap mb-16">
+                                <div class="chip" draggable="true" data-drag-item data-id="locator" data-testid="drag-chip-locator" style="cursor:grab">locator</div>
+                                <div class="chip" draggable="true" data-drag-item data-id="action" data-testid="drag-chip-action" style="cursor:grab">action</div>
+                                <div class="chip" draggable="true" data-drag-item data-id="assertion" data-testid="drag-chip-assertion" style="cursor:grab">assertion</div>
+                            </div>
+                            <div class="dropzone" data-drop-target data-testid="drop-target">
+                                <strong>Drop here</strong>
+                                <span>data-testid="drop-target"</span>
+                                <div class="flex gap-4 wrap mt-8" data-drop-result></div>
+                            </div>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">Sortable list</div>
+                            <ul class="sortable" data-sortable data-testid="sortable-list">
+                                <li data-id="first"><span class="handle">⣿</span> First task <span class="order">1</span></li>
+                                <li data-id="second"><span class="handle">⣿</span> Second task <span class="order">2</span></li>
+                                <li data-id="third"><span class="handle">⣿</span> Third task <span class="order">3</span></li>
+                                <li data-id="fourth"><span class="handle">⣿</span> Fourth task <span class="order">4</span></li>
+                            </ul>
+                            <p class="tiny muted mt-8 mb-0">Reorder by dragging; the final order is written to the event log on the Interactions page.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 18 -->
+                <section class="card section" id="behavior-shadow" data-testid="section-behavior-shadow">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">18 · Encapsulation</span>
+                            <h2>Shadow DOM</h2>
+                            <p>An open shadow root with a button, an input, a slot and a nested shadow root.</p>
+                        </div>
+                    </div>
+
+                    <div class="demo">
+                        <div id="shadow-host" data-testid="shadow-host">
+                            <span slot="label">Slotted light-DOM label</span>
+                            <noscript>Shadow DOM requires JavaScript.</noscript>
+                        </div>
+                        <div class="hint mt-12">
+                            Playwright CSS locators pierce open shadow roots automatically. Closed roots are not accessible —
+                            this demo uses <code>mode: "open"</code>.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 19 -->
+                <section class="card section" id="frames-iframes" data-testid="section-frames-iframes">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">19 · Documents</span>
+                            <h2>iFrames</h2>
+                            <p>A live iframe preview; the frame page itself contains two more levels.</p>
+                        </div>
+                        <a class="btn btn-sm" th:href="@{/iframes}" data-testid="link-frame-lab">Frame lab →</a>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="frame-box">
+                            <div class="frame-bar"><span class="dot"></span> /frames/basic · level 1 of 3</div>
+                            <iframe th:src="@{/frames/basic}" title="Nested frames preview" height="230"
+                                    style="width:100%;border:0" data-testid="preview-iframe"></iframe>
+                        </div>
+                        <div class="demo">
+                            <div class="demo-label">FrameLocator chain</div>
+                            <pre><code>FrameLocator l1 = page.frameLocator("#frame-level-1");
+FrameLocator l2 = l1.frameLocator("#frame-level-2");
+FrameLocator l3 = l2.frameLocator("#frame-level-3");
+
+l3.getByTestId("editor-save").click();</code></pre>
+                            <p class="small muted mb-0">The full frame lab adds a sandboxed frame, a srcdoc frame, a dynamically injected frame and a shadow-root frame.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============================================================ 20 -->
+                <section class="card section" id="misc-native" data-testid="section-misc-native">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">20 · Odds &amp; ends</span>
+                            <h2>Native elements &amp; states</h2>
+                            <p>contenteditable, draggable, template cloning, live regions, ruby and hidden content.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2">
+                        <div class="demo">
+                            <div class="demo-label">contenteditable</div>
+                            <div contenteditable="true" class="input" style="min-height:70px;max-width:none" data-testid="contenteditable" role="textbox" aria-multiline="true" aria-label="Editable notes">Edit this text directly…</div>
+                            <div class="hint mt-8">Playwright: <code>locator.pressSequentially()</code> or <code>fill()</code> (supported for contenteditable).</div>
+
+                            <div class="demo-label mt-24">draggable + template</div>
+                            <div class="card" draggable="true" data-testid="draggable-card" style="padding:12px;cursor:grab">
+                                <strong class="small">Draggable card</strong>
+                                <div class="tiny muted">draggable="true"</div>
+                            </div>
+                            <template id="row-template">
+                                <li><span class="tpl-name">Template row</span> <span class="badge badge-brand">new</span></li>
+                            </template>
+                            <button class="btn btn-sm mt-12" type="button" id="clone-template" data-testid="clone-template">Clone template row</button>
+                            <ul class="infinite-list mt-8" id="template-target" data-testid="template-target"></ul>
+                        </div>
+
+                        <div class="demo">
+                            <div class="demo-label">Live region</div>
+                            <div class="alert" aria-live="polite" id="live-region" data-testid="live-region">Nothing has happened yet.</div>
+                            <button class="btn btn-sm mt-12" type="button" id="live-update" data-testid="live-update">Announce an update</button>
+
+                            <div class="demo-label mt-24">Hidden vs. visually hidden</div>
+                            <p class="small muted">A node with <code>hidden</code> is absent from layout; <code>.sr-only</code> is still in the accessibility tree.</p>
+                            <div hidden data-testid="hidden-node">You should not see me.</div>
+                            <span class="sr-only" data-testid="sr-only-node">Screen-reader-only text</span>
+
+                            <div class="demo-label mt-24">output / progress</div>
+                            <output id="misc-output" data-testid="misc-output">0</output>
+                            <button class="btn btn-sm" type="button" id="misc-increment" data-testid="misc-increment">Increment</button>
+                            <div class="progress mt-12"><span id="misc-progress" style="width:10%"></span></div>
+                            <noscript><p class="small">JavaScript is disabled.</p></noscript>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="note">
+                    Continue with the focused labs: <a th:href="@{/dropdowns}">dropdowns</a>,
+                    <a th:href="@{/tables}">tables</a>, <a th:href="@{/interactions}">interactions</a>,
+                    <a th:href="@{/dialogs}">dialogs</a>, <a th:href="@{/dynamic}">dynamic</a>,
+                    <a th:href="@{/media}">media</a> and <a th:href="@{/layers}">layers</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ============================================================== overlays -->
+<div class="modal-backdrop" id="modal-basic" role="dialog" aria-modal="true" aria-labelledby="modal-basic-title" aria-hidden="true" data-level="1" data-testid="modal-basic">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-basic-title">Basic modal</h3>
+            <button class="modal-close" type="button" data-close-modal="modal-basic" aria-label="Close modal" data-testid="modal-basic-close">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">This dialog is a normal element with <code>role="dialog"</code>, toggled by a class. It is always attached to the DOM.</p>
+            <div class="field">
+                <label for="modal-note">A note</label>
+                <input class="input" id="modal-note" placeholder="Type something…" data-autofocus data-testid="modal-basic-input">
+            </div>
+            <p class="small muted mb-0">Escape closes this layer; if the nested dialog is open, Escape closes only the nested one.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-close-modal="modal-basic" data-testid="modal-basic-cancel">Cancel</button>
+            <button class="btn btn-primary" type="button" data-open-modal="modal-nested" data-testid="modal-open-nested">Open nested modal</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="modal-nested" role="dialog" aria-modal="true" aria-labelledby="modal-nested-title" aria-hidden="true" data-level="2" data-testid="modal-nested">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-nested-title">Nested confirmation</h3>
+            <button class="modal-close" type="button" data-close-modal="modal-nested" aria-label="Close nested modal" data-testid="modal-nested-close">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">Two backdrops are stacked. Playwright's <code>getByRole("dialog")</code> will find both — filter by accessible name or use <code>data-testid</code>.</p>
+            <div class="alert alert-warning"><span class="alert-icon">!</span><div class="alert-body">This action cannot be undone.</div></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-close-modal="modal-nested" data-testid="modal-nested-cancel">Keep it</button>
+            <button class="btn btn-danger" type="button" data-close-modal="modal-nested" data-toast="Deleted from the nested modal" data-toast-type="danger" data-testid="modal-nested-confirm">Delete anyway</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="modal-form" role="dialog" aria-modal="true" aria-labelledby="modal-form-title" aria-hidden="true" data-level="1" data-testid="modal-form">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-form-title">Invite a teammate</h3>
+            <button class="modal-close" type="button" data-close-modal="modal-form" aria-label="Close invite modal" data-testid="modal-form-close">×</button>
+        </div>
+        <form action="/form/echo" method="post">
+            <div class="modal-body">
+                <div class="field">
+                    <label for="invite-email">Email</label>
+                    <input class="input" id="invite-email" name="inviteEmail" type="email" placeholder="teammate@example.com" required data-autofocus data-testid="invite-email">
+                </div>
+                <div class="field">
+                    <label for="invite-role">Role</label>
+                    <select class="select" id="invite-role" name="inviteRole" data-testid="invite-role">
+                        <option>Viewer</option><option>Editor</option><option>Admin</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" type="button" data-close-modal="modal-form" data-testid="invite-cancel">Cancel</button>
+                <button class="btn btn-primary" type="submit" data-testid="invite-submit">Send invite</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="scrim" data-scrim-for="drawer-demo" data-testid="drawer-scrim"></div>
+<aside class="drawer" id="drawer-demo" aria-hidden="true" aria-labelledby="drawer-title" data-testid="drawer-demo">
+    <div class="drawer-header">
+        <h3 id="drawer-title" class="mb-0">Drawer panel</h3>
+        <button class="modal-close" type="button" data-close-drawer="drawer-demo" aria-label="Close drawer" data-testid="drawer-close">×</button>
+    </div>
+    <div class="drawer-body">
+        <p class="small muted">A right-side drawer with its own scrim. When a modal is open at the same time, the modal sits underneath the drawer.</p>
+        <div class="field">
+            <label for="drawer-filter">Filter</label>
+            <input class="input" id="drawer-filter" placeholder="Filter results…" data-autofocus data-testid="drawer-filter">
+        </div>
+        <label class="switch"><input type="checkbox" checked data-testid="drawer-switch"><span class="track"></span><span>Live updates</span></label>
+        <div class="divider"></div>
+        <button class="btn btn-sm" type="button" data-open-modal="modal-basic" data-testid="drawer-open-modal">Open a modal above</button>
+    </div>
+    <div class="drawer-footer">
+        <button class="btn btn-primary btn-block" type="button" data-close-drawer="drawer-demo" data-toast="Drawer settings saved" data-toast-type="ok" data-testid="drawer-save">Save</button>
+    </div>
+</aside>
+
+<dialog id="native-dialog" class="native-dialog" data-testid="native-dialog">
+    <div class="modal-header">
+        <h3 class="mb-0">Native &lt;dialog&gt;</h3>
+        <button class="modal-close" type="button" onclick="document.getElementById('native-dialog').close()" aria-label="Close native dialog">×</button>
+    </div>
+    <div class="modal-body">
+        <p class="mt-0 small">Opened with <code>showModal()</code>. The browser moves focus and adds a real backdrop pseudo-element.</p>
+        <div class="field"><label for="native-dialog-input">Native input</label><input class="input" id="native-dialog-input" data-testid="native-dialog-input"></div>
+    </div>
+    <form method="dialog" class="modal-footer">
+        <button class="btn" value="cancel" data-testid="native-dialog-cancel">Cancel</button>
+        <button class="btn btn-primary" value="ok" data-testid="native-dialog-ok">OK</button>
+    </form>
+</dialog>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/widgets.js}"></script>
+<script th:src="@{/js/showcase.js}"></script>
+</body>
+</html>

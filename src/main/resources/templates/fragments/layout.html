@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A Spring Boot UI playground for learning Playwright with Java.">
+    <title th:text="${title} + ' · Playwright Playground'">Playwright Playground</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M20 46V18h12a10 10 0 0 1 0 20h-5v8z' fill='%23fff'/%3E%3Ccircle cx='45' cy='44' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header th:fragment="header(active)" class="site-header" data-testid="site-header">
+    <div class="shell header-inner">
+        <a class="brand" th:href="@{/}" data-testid="brand-link">
+            <span class="brand-mark">PG</span>
+            <span>
+                Playwright Playground
+                <span class="brand-sub">Spring Boot UI lab</span>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation" data-testid="primary-nav">
+            <a th:href="@{/}" th:classappend="${active == 'home'} ? 'is-active'"
+               data-testid="nav-home">Home</a>
+            <a th:href="@{/showcase}" th:classappend="${active == 'showcase'} ? 'is-active'"
+               data-testid="nav-showcase">Showcase</a>
+            <a th:href="@{/layers}" th:classappend="${active == 'layers'} ? 'is-active'"
+               data-testid="nav-layers">Layers</a>
+            <a th:href="@{/dropdowns}" th:classappend="${active == 'dropdowns'} ? 'is-active'"
+               data-testid="nav-dropdowns">Dropdowns</a>
+            <a th:href="@{/iframes}" th:classappend="${active == 'iframes'} ? 'is-active'"
+               data-testid="nav-iframes">Frames</a>
+            <a th:href="@{/tables}" th:classappend="${active == 'tables'} ? 'is-active'"
+               data-testid="nav-tables">Tables</a>
+            <a th:href="@{/interactions}" th:classappend="${active == 'interactions'} ? 'is-active'"
+               data-testid="nav-interactions">Interactions</a>
+
+            <div class="nav-item" data-testid="nav-more">
+                <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false"
+                        aria-controls="more-menu" data-testid="nav-more-trigger">
+                    More
+                    <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </button>
+                <div class="menu-panel" id="more-menu" data-testid="nav-more-menu">
+                    <div class="menu-group">
+                        <span class="menu-label">Layered navigation</span>
+                        <a th:href="@{/level-1}" data-testid="more-level-1"><span class="mi">1</span> Level 1 · Modules</a>
+                        <a th:href="@{/level-2(module='forms')}" data-testid="more-level-2"><span class="mi">2</span> Level 2 · Sections</a>
+                        <a th:href="@{/showcase}" data-testid="more-level-3"><span class="mi">3</span> Level 3 · Showcase</a>
+                        <a th:href="@{/layers}" data-testid="more-layers"><span class="mi">▤</span> Z-index layer lab</a>
+                    </div>
+                    <div class="menu-group">
+                        <span class="menu-label">Deep dives</span>
+                        <a th:href="@{/dialogs}" data-testid="more-dialogs"><span class="mi">◫</span> Dialogs &amp; toasts</a>
+                        <a th:href="@{/dynamic}" data-testid="more-dynamic"><span class="mi">◌</span> Dynamic DOM</a>
+                        <a th:href="@{/media}" data-testid="more-media"><span class="mi">◈</span> Media &amp; files</a>
+                        <a th:href="@{/frameset}" data-testid="more-frameset"><span class="mi">▥</span> Legacy frameset</a>
+                        <a th:href="@{/session}" data-testid="more-session"><span class="mi">◉</span> Session &amp; storage</a>
+                        <a th:href="@{/login}" data-testid="more-login"><span class="mi">↪</span> Login form</a>
+                        <a th:href="@{/api/items}" data-testid="more-api"><span class="mi">{ }</span> JSON API</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="header-tools">
+            <button type="button" class="testid-toggle" id="toggle-testids"
+                    aria-pressed="false" data-testid="testid-toggle"
+                    title="Outline every element that carries a data-testid attribute">[data-testid]</button>
+            <a class="btn btn-sm btn-primary" th:href="@{/login}" data-testid="header-signin">Sign in</a>
+        </div>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer" data-testid="site-footer">
+    <div class="shell footer-inner">
+        <div>
+            <strong>Playwright Playground</strong> · Spring Boot + Thymeleaf ·
+            <span th:text="${#dates.year(#dates.createNow())}">2026</span>
+            <span class="muted">— every control has a stable <code>data-testid</code>.</span>
+        </div>
+        <div class="footer-links">
+            <a th:href="@{/showcase}">Element index</a>
+            <a th:href="@{/iframes}">Frame lab</a>
+            <a th:href="@{/level-1}">Layered nav</a>
+            <a th:href="@{/api/echo?message=ping}" target="_blank" rel="noopener">JSON API ↗</a>
+            <span class="badge badge-brand">localhost:8080</span>
+        </div>
+    </div>
+</footer>
+
+<th:block th:fragment="scripts">
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"
+         data-testid="toast-stack"></div>
+    <script th:src="@{/js/app.js}"></script>
+</th:block>
+
+</body>
+</html>

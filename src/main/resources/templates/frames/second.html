@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Level 2 frame</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="frame-doc" data-testid="frame-level-2">
+<div class="flex between center mb-8">
+    <h2 class="mb-0">Level 2 frame</h2>
+    <span class="badge badge-sky">frame-level-2</span>
+</div>
+<p class="small muted">This document is itself an iframe. It contains level 3, which contains the editor.</p>
+
+<div class="flex gap-8 wrap center mb-12">
+    <input class="input input-sm" style="max-width:220px" id="frame2-input" placeholder="Level 2 input…" aria-label="Level 2 input" data-testid="frame2-input">
+    <button class="btn btn-sm" type="button" id="frame2-button" data-testid="frame2-button">Echo</button>
+    <span class="small mono" id="frame2-output" data-testid="frame2-output">—</span>
+</div>
+
+<div class="frame-box">
+    <div class="frame-bar"><span class="dot"></span> /frames/third · level 3</div>
+    <iframe id="frame-level-3" name="level-three" title="Level 3 frame"
+            th:src="@{/frames/third}" height="320"
+            style="width:100%;border:0" data-testid="frame-level-3-iframe"></iframe>
+</div>
+
+<script>
+    (function () {
+        var input = document.getElementById('frame2-input');
+        var output = document.getElementById('frame2-output');
+        document.getElementById('frame2-button').addEventListener('click', function () {
+            output.textContent = input.value ? ('echo: ' + input.value) : 'echo: empty';
+        });
+    })();
+</script>
+</body>
+</html>

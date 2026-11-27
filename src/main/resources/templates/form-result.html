@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='home')}"></header>
+
+<main class="page" data-testid="form-result-page">
+    <div class="shell" style="max-width:900px">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase#form-validation}">Forms</a><span class="sep">/</span>
+            <span aria-current="page">Submitted</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">POST /form/echo</span>
+            <h1>Form submitted</h1>
+            <p class="lead">
+                The server received <strong th:text="${fieldCount}">0</strong> field(s).
+                Every value is echoed below exactly as Spring parsed it.
+            </p>
+        </div>
+
+        <section class="card section" data-testid="section-form-echo">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Round trip</span>
+                    <h2>Received values</h2>
+                </div>
+                <span class="badge badge-ok" th:text="${fieldCount} + ' field(s)'">0 fields</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table table-compact" data-testid="form-result-table">
+                    <thead>
+                        <tr><th style="width:34%">Field</th><th>Value(s)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="entry : ${params}" th:attr="data-testid='result-row-' + ${entry.key}">
+                            <td class="mono tiny" th:text="${entry.key}">field</td>
+                            <td>
+                                <span th:each="value, iter : ${entry.value}" class="badge badge-brand"
+                                      th:text="${value}" th:attr="data-testid='result-value-' + ${entry.key} + '-' + ${iter.index}">value</span>
+                                <span th:if="${#lists.isEmpty(entry.value)}" class="muted tiny">(empty)</span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#maps.isEmpty(params)}">
+                            <td colspan="2" class="small muted">No fields were submitted.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="btn-row mt-16">
+                <a class="btn btn-primary" th:href="@{/showcase#form-validation}" data-testid="form-result-back">Back to the form</a>
+                <a class="btn" th:href="@{/session}" data-testid="form-result-session">Session page</a>
+                <button class="btn" type="button" onclick="history.back()" data-testid="form-result-history">Go back</button>
+            </div>
+        </section>
+
+        <div class="note">
+            Playwright tip: assert the redirect URL and a few echoed values, not the whole page.
+            Use <code>getByTestId("result-row-email")</code> for a stable row locator.
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

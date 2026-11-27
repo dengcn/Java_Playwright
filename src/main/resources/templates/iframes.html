@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='iframes')}"></header>
+
+<main class="page" data-testid="iframes-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">iFrames</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · documents</span>
+            <h1>Frame lab</h1>
+            <p class="lead">
+                Same-origin nested frames, sandboxed frames, a <code>srcdoc</code> frame, a dynamically added frame,
+                a frame inside a shadow root, a form frame and a legacy <code>&lt;frameset&gt;</code>.
+            </p>
+            <div class="btn-row mt-16">
+                <a class="btn btn-primary" th:href="@{/frameset}" target="_blank" rel="noopener" data-testid="open-frameset">Open frameset in a new tab ↗</a>
+                <a class="btn" th:href="@{/frames/basic}" target="_blank" rel="noopener" data-testid="open-frame-standalone">Open level 1 standalone ↗</a>
+            </div>
+        </div>
+
+        <!-- ------------------------------------------------------------- nested -->
+        <section class="card section" id="nested" data-testid="section-nested-frames">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Nested</span>
+                    <h2>Three levels of iframes</h2>
+                    <p>Every level has its own input, button and test ids. The editor is a fourth nested document.</p>
+                </div>
+                <span class="badge badge-brand">frameLocator chain</span>
+            </div>
+
+            <div class="grid grid-2" style="align-items:start">
+                <div class="frame-box">
+                    <div class="frame-bar"><span class="dot"></span> page → #frame-level-1 → #frame-level-2 → #frame-level-3 → #frame-editor</div>
+                    <iframe id="frame-level-1" name="level-one" title="Level 1 frame"
+                            th:src="@{/frames/basic}" height="760" style="width:100%;border:0"
+                            data-testid="frame-level-1-iframe"></iframe>
+                </div>
+
+                <div>
+                    <div class="demo">
+                        <div class="demo-label">Java locator chain</div>
+                        <pre><code>FrameLocator level1 = page.frameLocator("#frame-level-1");
+FrameLocator level2 = level1.frameLocator("#frame-level-2");
+FrameLocator level3 = level2.frameLocator("#frame-level-3");
+FrameLocator editor = level3.frameLocator("#frame-editor");
+
+editor.getByTestId("editor-area").fill("written through 4 frames");
+editor.getByTestId("editor-save").click();</code></pre>
+                    </div>
+                    <div class="demo mt-16">
+                        <div class="demo-label">Frame by name</div>
+                        <pre><code>Frame frame = page.frame("level-one");
+frame.locator("#frame1-input").fill("via page.frame");</code></pre>
+                        <p class="small muted mb-0">Use <code>page.frame(name)</code> when the frame has a <code>name</code> attribute and you do not want to chain locators.</p>
+                    </div>
+                    <div class="demo mt-16">
+                        <div class="demo-label">What is inside</div>
+                        <ul class="small muted mb-0">
+                            <li>Level 1: own input + button, embeds level 2</li>
+                            <li>Level 2: own input + button, embeds level 3</li>
+                            <li>Level 3: own input + button, embeds the editor</li>
+                            <li>Editor: contenteditable, textarea, save button and a live status line</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------ sandbox -->
+        <section class="card section" id="sandboxed" data-testid="section-sandboxed">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Isolation</span>
+                    <h2>Sandboxed, srcdoc, named &amp; shadow frames</h2>
+                    <p>Frames with different origins and creation methods.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Sandboxed same-origin page</div>
+                    <iframe title="Sandboxed form frame" name="sandbox-frame"
+                            sandbox="allow-scripts allow-forms allow-same-origin"
+                            th:src="@{/frames/form}" width="100%" height="220"
+                            style="border:1px solid var(--line);border-radius:10px"
+                            data-testid="sandbox-iframe"></iframe>
+                    <p class="tiny muted mt-8 mb-0"><code>sandbox="allow-scripts allow-forms allow-same-origin"</code> · name=<code>sandbox-frame</code></p>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">srcdoc frame (inline HTML)</div>
+                    <iframe title="srcdoc frame" data-testid="srcdoc-iframe" width="100%" height="150"
+                            style="border:1px solid var(--line);border-radius:10px"
+                            srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&quot;font-family:Segoe UI,sans-serif;padding:14px&quot;&gt;&lt;h3 id=&quot;srcdoc-title&quot; style=&quot;margin:0 0 8px&quot;&gt;Inline srcdoc document&lt;/h3&gt;&lt;p style=&quot;font-size:12px;color:#64748b&quot;&gt;This frame has no network URL.&lt;/p&gt;&lt;input data-testid=&quot;srcdoc-input&quot; placeholder=&quot;srcdoc input&quot; style=&quot;padding:6px 9px;border:1px solid #cbd5e1;border-radius:7px&quot;&gt; &lt;button data-testid=&quot;srcdoc-button&quot; onclick=&quot;this.textContent='clicked'&quot;&gt;Click me&lt;/button&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+                    <p class="tiny muted mt-8 mb-0">Locate it with <code>page.frameLocator("iframe[title='srcdoc frame']")</code>.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2 mt-16">
+                <div class="demo">
+                    <div class="demo-label">Dynamically inserted frame</div>
+                    <div class="btn-row">
+                        <button class="btn btn-sm btn-primary" type="button" id="add-dynamic-frame" data-testid="add-dynamic-frame">Insert frame</button>
+                        <button class="btn btn-sm" type="button" id="remove-dynamic-frame" data-testid="remove-dynamic-frame">Remove frame</button>
+                    </div>
+                    <div id="dynamic-frame-holder" class="mt-12" data-testid="dynamic-frame-holder">
+                        <p class="small muted mb-0">No frame yet — wait for the new document before locating its contents.</p>
+                    </div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Frame inside a shadow root</div>
+                    <div id="shadow-frame-host" data-testid="shadow-frame-host">
+                        <noscript>Requires JavaScript.</noscript>
+                    </div>
+                    <p class="tiny muted mt-8 mb-0">The iframe is created inside an open shadow root. Playwright's CSS engine pierces shadow boundaries, so a frame locator still resolves it.</p>
+                </div>
+            </div>
+
+            <div class="event-log mt-16" data-testid="frame-event-log"><div data-log-body></div></div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- form -->
+        <section class="card section" id="frame-form" data-testid="section-frame-form">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Interaction</span>
+                    <h2>Forms inside frames</h2>
+                    <p>Fill and submit a form without leaving the parent page.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="frame-box">
+                    <div class="frame-bar"><span class="dot"></span> /frames/form · form target=_self</div>
+                    <iframe id="frame-form-embed" name="frame-form" title="Form inside a frame"
+                            th:src="@{/frames/form}" height="270" style="width:100%;border:0"
+                            data-testid="form-iframe"></iframe>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Submit inside the frame</div>
+                    <pre><code>FrameLocator formFrame = page.frameLocator("#frame-form-embed");
+formFrame.getByTestId("frame-name").fill("Ada");
+formFrame.getByTestId("frame-role").selectOption("QA");
+formFrame.getByTestId("frame-submit").click();
+
+// the frame navigates to /form/echo
+assertThat(formFrame.getByTestId("result-page")).isVisible();</code></pre>
+                    <div class="note small mt-16">
+                        Submitting replaces the frame document, not the parent page. Playwright's frame locator keeps working
+                        because it re-resolves the frame on each action.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------------------------------------------------- tips -->
+        <section class="card section" data-testid="section-frame-tips">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Cheatsheet</span>
+                    <h2>Frame patterns that usually bite</h2>
+                </div>
+            </div>
+            <div class="grid grid-3">
+                <div>
+                    <h4 class="small">Wait for the frame</h4>
+                    <p class="small muted">Playwright waits for iframes it can resolve. For injected frames, first wait for the <code>iframe</code> element, then use the frame locator.</p>
+                </div>
+                <div>
+                    <h4 class="small">Frameset vs. iframe</h4>
+                    <p class="small muted">A <code>&lt;frameset&gt;</code> has no iframe element. Use <code>page.frame("name")</code> or <code>page.frames()</code> instead of <code>frameLocator()</code>.</p>
+                </div>
+                <div>
+                    <h4 class="small">Sandboxed origin</h4>
+                    <p class="small muted">Without <code>allow-same-origin</code>, the frame has an opaque origin. Locators still work; <code>frame.evaluate()</code> cannot read parent cookies.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/iframes.js}"></script>
+</body>
+</html>

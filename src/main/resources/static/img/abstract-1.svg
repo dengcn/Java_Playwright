@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" width="240" height="130" role="img" aria-label="Abstract indigo waves">
+    <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#312e81"/>
+            <stop offset=".55" stop-color="#4f46e5"/>
+            <stop offset="1" stop-color="#0ea5e9"/>
+        </linearGradient>
+    </defs>
+    <rect width="240" height="130" fill="url(#g1)"/>
+    <path d="M0 96 Q 30 60 60 88 T 120 80 T 180 92 T 240 70 V130 H0Z" fill="#ffffff" opacity=".14"/>
+    <path d="M0 108 Q 40 78 80 104 T 160 96 T 240 104 V130 H0Z" fill="#0f172a" opacity=".28"/>
+    <circle cx="196" cy="34" r="17" fill="#e0f2fe" opacity=".75"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Placeholder waiting for lazy load">
+    <rect width="320" height="160" fill="#eef2f7"/>
+    <g stroke="#cbd5e1" stroke-width="2" fill="none">
+        <rect x="8" y="8" width="304" height="144" rx="10" stroke-dasharray="7 6"/>
+        <path d="M118 112 l28-30 22 22 18-16 20 24"/>
+        <circle cx="120" cy="58" r="12"/>
+    </g>
+    <text x="160" y="140" font-family="Segoe UI, sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">waiting for viewport…</text>
+</svg>

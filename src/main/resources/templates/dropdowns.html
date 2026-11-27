@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='dropdowns')}"></header>
+
+<main class="page" data-testid="dropdowns-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Dropdowns &amp; menus</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · menus</span>
+            <h1>Dropdowns, hover menus &amp; selects</h1>
+            <p class="lead">
+                CSS-only hover chains, click menus, a mega menu, a split button, native selects,
+                an ARIA listbox, a remote combobox and a custom right-click context menu.
+            </p>
+            <div class="flex wrap gap-8 mt-16">
+                <span class="badge badge-brand">hover + focus + click</span>
+                <span class="badge badge-sky">nested submenus</span>
+                <span class="badge badge-warn">context menu</span>
+            </div>
+        </div>
+
+        <!-- ---------------------------------------------------------- hover menus -->
+        <section class="card section" id="hover-menus" data-testid="section-hover-menus">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · CSS hover</span>
+                    <h2>Hover menus with nested submenus</h2>
+                    <p>Pure CSS <code>:hover</code> / <code>:focus-within</code>. Playwright's <code>hover()</code> is enough to open them.</p>
+                </div>
+            </div>
+
+            <div class="demo" style="min-height:300px">
+                <div class="demo-label">Application menu</div>
+                <div class="flex wrap gap-12">
+
+                    <div class="hover-menu" data-testid="hover-menu-file">
+                        <button class="hover-trigger" type="button" aria-haspopup="true" aria-expanded="false" data-testid="hover-file-trigger">
+                            File <span aria-hidden="true">▾</span>
+                        </button>
+                        <div class="hover-panel" data-testid="hover-file-panel">
+                            <div class="hover-item"><button type="button" data-testid="hover-new">New file <span class="tiny muted" style="margin-left:auto">Ctrl+N</span></button></div>
+                            <div class="hover-item"><button type="button" data-testid="hover-open">Open…</button></div>
+                            <div class="hover-item">
+                                <button type="button" data-submenu-trigger data-testid="hover-insert-trigger">
+                                    Insert <span class="chev">▸</span>
+                                </button>
+                                <div class="hover-sub" data-testid="hover-insert-submenu">
+                                    <div class="hover-item"><button type="button" data-testid="hover-insert-image">Image</button></div>
+                                    <div class="hover-item">
+                                        <button type="button" data-submenu-trigger data-testid="hover-media-trigger">
+                                            Media <span class="chev">▸</span>
+                                        </button>
+                                        <div class="hover-sub" data-testid="hover-media-submenu">
+                                            <div class="hover-item"><button type="button" data-testid="hover-insert-video">Video</button></div>
+                                            <div class="hover-item"><button type="button" data-testid="hover-insert-audio">Audio</button></div>
+                                            <div class="hover-item"><button type="button" data-testid="hover-insert-embed">Embed</button></div>
+                                        </div>
+                                    </div>
+                                    <div class="hover-item"><button type="button" data-testid="hover-insert-table">Table</button></div>
+                                </div>
+                            </div>
+                            <div class="menu-sep"></div>
+                            <div class="hover-item"><button type="button" data-testid="hover-export">Export <span class="chev">▸</span></button>
+                                <div class="hover-sub flip" data-testid="hover-export-submenu">
+                                    <div class="hover-item"><button type="button" data-testid="hover-export-pdf">PDF</button></div>
+                                    <div class="hover-item"><button type="button" data-testid="hover-export-csv">CSV</button></div>
+                                    <div class="hover-item"><button type="button" data-testid="hover-export-json">JSON</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hover-menu" data-testid="hover-menu-edit">
+                        <button class="hover-trigger" type="button" aria-haspopup="true" aria-expanded="false" data-testid="hover-edit-trigger">
+                            Edit <span aria-hidden="true">▾</span>
+                        </button>
+                        <div class="hover-panel" data-testid="hover-edit-panel">
+                            <div class="hover-item"><button type="button" data-testid="hover-undo">Undo</button></div>
+                            <div class="hover-item"><button type="button" data-testid="hover-redo">Redo</button></div>
+                            <div class="hover-item"><button type="button" data-testid="hover-cut">Cut</button></div>
+                            <div class="hover-item"><button type="button" data-testid="hover-copy">Copy</button></div>
+                        </div>
+                    </div>
+
+                    <div class="mega-wrap">
+                        <button class="hover-trigger" type="button" data-mega-trigger aria-haspopup="true" aria-expanded="false" data-testid="mega-trigger">
+                            Components <span aria-hidden="true">▾</span>
+                        </button>
+                        <div class="mega-menu" data-testid="mega-menu">
+                            <div>
+                                <h4>Forms</h4>
+                                <a href="#native-selects">Selects</a>
+                                <a href="#combobox">Combobox</a>
+                                <a href="#custom-listbox">Listbox</a>
+                                <a href="#tag-input">Tag input</a>
+                            </div>
+                            <div>
+                                <h4>Overlays</h4>
+                                <a th:href="@{/showcase#overlays}">Modals</a>
+                                <a th:href="@{/showcase#overlays}">Tooltips</a>
+                                <a th:href="@{/layers}">Z-index layers</a>
+                                <a th:href="@{/dialogs}">Toasts</a>
+                            </div>
+                            <div>
+                                <h4>Labs</h4>
+                                <a th:href="@{/iframes}">Nested frames</a>
+                                <a th:href="@{/tables}">Tables</a>
+                                <a th:href="@{/interactions}">Drag &amp; drop</a>
+                                <a th:href="@{/dynamic#shadow}">Shadow DOM</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note mt-24 small">
+                    Hover works for real users, while keyboard users open the same menu with <kbd>Tab</kbd>
+                    because every trigger is a <code>&lt;button&gt;</code> and the CSS also reacts to <code>:focus-within</code>.
+                </div>
+            </div>
+
+            <div class="grid grid-2 mt-16">
+                <div class="demo">
+                    <div class="demo-label">Hover-revealed actions</div>
+                    <div class="card" id="reveal-card" data-testid="reveal-card" style="padding:16px;transition:box-shadow .2s">
+                        <div class="flex between center">
+                            <div class="flex center gap-12">
+                                <span class="avatar">PW</span>
+                                <div><strong class="small">Project Phoenix</strong><div class="tiny muted">Updated 2 min ago</div></div>
+                            </div>
+                            <button class="btn btn-sm reveal-action" type="button" data-testid="reveal-action" style="opacity:0;transition:opacity .2s">Open</button>
+                        </div>
+                    </div>
+                    <p class="tiny muted mt-8 mb-0">The action button fades in only while the card is hovered. Playwright can assert opacity before and after <code>hover()</code>.</p>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Checkable menu (click)</div>
+                    <div class="menu">
+                        <button class="btn" type="button" data-menu-trigger aria-expanded="false" data-testid="checkable-trigger">
+                            View options ▾
+                        </button>
+                        <ul class="menu-list" data-testid="checkable-menu">
+                            <li class="menu-title">Visible columns</li>
+                            <li><button class="menu-item" type="button" role="menuitemcheckbox" aria-checked="true" data-checkable data-testid="check-column-name">Name</button></li>
+                            <li><button class="menu-item" type="button" role="menuitemcheckbox" aria-checked="true" data-checkable data-testid="check-column-status">Status</button></li>
+                            <li><button class="menu-item" type="button" role="menuitemcheckbox" aria-checked="false" data-checkable data-testid="check-column-owner">Owner</button></li>
+                        </ul>
+                    </div>
+                    <div class="hint mt-8" id="checkable-state" data-testid="checkable-state">2 of 3 columns visible</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------- buttons -->
+        <section class="card section" id="click-menus" data-testid="section-click-menus">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Click menus</span>
+                    <h2>Split button, actions &amp; radio menus</h2>
+                    <p>Menu buttons that stay open until an item is picked, including a split primary action.</p>
+                </div>
+            </div>
+
+            <div class="flex wrap gap-24">
+                <div class="btn-group">
+                    <button class="btn btn-primary" type="button" data-toast="Deploying the current branch…" data-toast-type="ok" data-testid="split-deploy">Deploy</button>
+                    <div class="menu">
+                        <button class="btn btn-primary" type="button" data-menu-trigger aria-label="More deploy options" aria-expanded="false" data-testid="split-trigger">▾</button>
+                        <ul class="menu-list drop-right" data-testid="split-menu">
+                            <li class="menu-title">Deploy target</li>
+                            <li><button class="menu-item" type="button" data-testid="split-staging">Staging <span class="shortcut">S</span></button></li>
+                            <li><button class="menu-item" type="button" data-testid="split-production">Production <span class="shortcut">P</span></button></li>
+                            <li class="menu-sep"></li>
+                            <li><button class="menu-item" type="button" data-testid="split-rollback">Rollback…</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="menu">
+                    <button class="btn" type="button" data-menu-trigger aria-expanded="false" data-testid="density-trigger">Row density: Normal ▾</button>
+                    <ul class="menu-list" data-testid="density-menu">
+                        <li><button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-radio-item data-testid="density-compact">Compact</button></li>
+                        <li><button class="menu-item" type="button" role="menuitemradio" aria-checked="true" data-radio-item data-testid="density-normal">Normal</button></li>
+                        <li><button class="menu-item" type="button" role="menuitemradio" aria-checked="false" data-radio-item data-testid="density-comfy">Comfortable</button></li>
+                    </ul>
+                </div>
+
+                <div class="menu">
+                    <button class="btn" type="button" data-menu-trigger aria-expanded="false" data-testid="profile-trigger">
+                        <span class="avatar" style="width:22px;height:22px;font-size:9px">AL</span> Ada ▾
+                    </button>
+                    <ul class="menu-list drop-right" style="min-width:250px" data-testid="profile-menu">
+                        <li class="menu-title">ada@example.com</li>
+                        <li><button class="menu-item" type="button" data-testid="profile-account">Account settings</button></li>
+                        <li><button class="menu-item" type="button" data-testid="profile-theme">Theme <span class="shortcut">Light</span></button></li>
+                        <li><button class="menu-item" type="button" data-testid="profile-keys">API keys</button></li>
+                        <li class="menu-sep"></li>
+                        <li><button class="menu-item" type="button" style="color:var(--danger)" data-testid="profile-signout">Sign out</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="event-log mt-24" data-testid="dropdown-event-log"><div data-log-body></div></div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- selects -->
+        <section class="card section" id="native-selects" data-testid="section-native-selects">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Native selects</span>
+                    <h2>Native select elements</h2>
+                    <p>Single, multiple, grouped, disabled and size-based selects. Playwright uses <code>selectOption()</code>.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="demo">
+                    <div class="demo-label">Single + optgroup</div>
+                    <div class="field">
+                        <label for="language-select">Language</label>
+                        <select class="select" id="language-select" name="language" data-testid="select-language">
+                            <option value="">Pick one…</option>
+                            <optgroup label="JVM">
+                                <option value="java" selected>Java</option>
+                                <option value="kotlin">Kotlin</option>
+                                <option value="scala">Scala</option>
+                            </optgroup>
+                            <optgroup label="Web">
+                                <option value="js">JavaScript</option>
+                                <option value="ts" disabled>TypeScript (disabled)</option>
+                            </optgroup>
+                        </select>
+                        <span class="hint" id="language-state" data-testid="language-state">Selected: java</span>
+                    </div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Multiple</div>
+                    <div class="field">
+                        <label for="frameworks">Frameworks</label>
+                        <select class="select" id="frameworks" name="frameworks" multiple size="5" data-testid="select-frameworks">
+                            <option value="spring" selected>Spring Boot</option>
+                            <option value="quarkus">Quarkus</option>
+                            <option value="micronaut">Micronaut</option>
+                            <option value="jakarta">Jakarta EE</option>
+                            <option value="helidon">Helidon</option>
+                        </select>
+                        <span class="hint" id="frameworks-state" data-testid="frameworks-state">1 option selected</span>
+                    </div>
+                </div>
+                <div class="demo">
+                    <div class="demo-label">Disabled select</div>
+                    <div class="field">
+                        <label for="locked-select">Region</label>
+                        <select class="select" id="locked-select" disabled data-testid="select-locked">
+                            <option>North America (locked)</option>
+                        </select>
+                        <span class="hint">A disabled select cannot be opened or selected.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------------------------------------------------- listbox -->
+        <section class="card section" id="custom-listbox" data-testid="section-custom-listbox">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">04 · Custom</span>
+                    <h2>ARIA listbox &amp; combobox</h2>
+                    <p>Custom widgets built from buttons, roles and keyboard handlers.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="demo">
+                    <div class="demo-label">Custom listbox</div>
+                    <div class="menu" data-select data-testid="custom-select">
+                        <button class="btn w-full between" type="button" data-menu-trigger aria-haspopup="listbox" aria-expanded="false" data-testid="custom-select-trigger">
+                            <span data-select-label>Choose a plan</span>
+                            <span aria-hidden="true">▾</span>
+                        </button>
+                        <ul class="menu-list w-full" role="listbox" data-testid="custom-select-menu">
+                            <li class="menu-item" role="option" tabindex="0" data-value="starter" data-testid="custom-option-starter">Starter <span class="shortcut">$0</span></li>
+                            <li class="menu-item" role="option" tabindex="0" data-value="team" data-testid="custom-option-team">Team <span class="shortcut">$29</span></li>
+                            <li class="menu-item" role="option" tabindex="0" data-value="business" data-testid="custom-option-business">Business <span class="shortcut">$99</span></li>
+                        </ul>
+                        <input type="hidden" name="plan" data-select-value>
+                    </div>
+                    <div class="hint mt-8" id="custom-select-state" data-testid="custom-select-state">No plan selected</div>
+                </div>
+
+                <div class="demo">
+                    <div class="demo-label">Searchable combobox (remote)</div>
+                    <div class="combobox" data-combobox data-url="/api/autocomplete" data-testid="dropdown-combobox">
+                        <div class="combobox-input">
+                            <input type="text" role="combobox" aria-expanded="false" aria-autocomplete="list"
+                                   placeholder="Type to search countries…" autocomplete="off"
+                                   data-combobox-input data-testid="dropdown-combobox-input">
+                        </div>
+                        <ul class="combo-list" role="listbox" hidden data-combobox-list data-testid="dropdown-combobox-list"></ul>
+                    </div>
+                    <p class="hint mt-8">Options arrive from <code>/api/autocomplete?q=…</code> after a 200&nbsp;ms debounce.</p>
+                </div>
+            </div>
+
+            <div class="demo mt-16" id="tag-input">
+                <div class="demo-label">Tag input (chips)</div>
+                <div class="chip-input" data-tags data-testid="dropdown-tags">
+                    <span class="chip" data-value="playwright">playwright <button type="button" aria-label="Remove playwright">×</button></span>
+                    <input type="text" data-tags-input placeholder="Add a tag and press Enter…" data-testid="dropdown-tags-input">
+                </div>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------------- context menu -->
+        <section class="card section" id="context-menu" data-testid="section-context-menu">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">05 · Right click</span>
+                    <h2>Context menu</h2>
+                    <p>An absolutely positioned menu shown at the pointer coordinates. Playwright: <code>click(button: RIGHT)</code>.</p>
+                </div>
+            </div>
+
+            <div id="context-area" class="demo" data-testid="context-area"
+                 style="min-height:190px;display:grid;place-items:center;text-align:center;cursor:context-menu">
+                <div>
+                    <div style="font-size:30px">🖱️</div>
+                    <strong class="small">Right-click anywhere in this box</strong>
+                    <div class="tiny muted">The custom menu replaces the browser menu with <code>preventDefault()</code>.</div>
+                </div>
+            </div>
+
+            <ul class="menu-list" id="context-menu-list" data-testid="context-menu-list"
+                style="position:fixed;z-index:600;min-width:210px">
+                <li class="menu-title">Item actions</li>
+                <li><button class="menu-item" type="button" data-context-action="open" data-testid="context-open">Open</button></li>
+                <li><button class="menu-item" type="button" data-context-action="rename" data-testid="context-rename">Rename… <span class="shortcut">F2</span></button></li>
+                <li><button class="menu-item" type="button" data-context-action="duplicate" data-testid="context-duplicate">Duplicate</button></li>
+                <li class="menu-sep"></li>
+                <li><button class="menu-item" type="button" data-context-action="delete" style="color:var(--danger)" data-testid="context-delete">Delete</button></li>
+            </ul>
+
+            <p class="small muted mt-16 mb-0" id="context-result" data-testid="context-result">No context action yet.</p>
+        </section>
+
+        <div class="note">
+            Locator tip: open menus are siblings of the trigger, not children of the button. Use
+            <code>page.getByTestId("hover-file-trigger").hover()</code> then
+            <code>page.getByTestId("hover-insert-trigger").hover()</code> and finally
+            <code>page.getByTestId("hover-insert-video").click()</code>.
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/widgets.js}"></script>
+<script th:src="@{/js/dropdowns.js}"></script>
+</body>
+</html>

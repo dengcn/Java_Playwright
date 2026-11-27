@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Playground video poster">
+    <defs>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1e1b4b"/>
+            <stop offset=".6" stop-color="#312e81"/>
+            <stop offset="1" stop-color="#0c4a6e"/>
+        </linearGradient>
+    </defs>
+    <rect width="640" height="360" fill="url(#pg)"/>
+    <g opacity=".18" stroke="#fff" stroke-width="1">
+        <path d="M0 60 H640 M0 120 H640 M0 180 H640 M0 240 H640 M0 300 H640"/>
+        <path d="M80 0 V360 M160 0 V360 M240 0 V360 M320 0 V360 M400 0 V360 M480 0 V360 M560 0 V360"/>
+    </g>
+    <circle cx="320" cy="170" r="46" fill="#ffffff" opacity=".12"/>
+    <circle cx="320" cy="170" r="46" fill="none" stroke="#e0e7ff" stroke-width="2"/>
+    <path d="M307 144 L355 170 L307 196 Z" fill="#e0e7ff"/>
+    <text x="320" y="262" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#e0e7ff" text-anchor="middle">Playwright Playground</text>
+    <text x="320" y="288" font-family="Consolas, monospace" font-size="12" fill="#94a3b8" text-anchor="middle">native video element</text>
+</svg>

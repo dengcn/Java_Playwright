@@ -1,0 +1,17 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Legacy frameset · Playwright Playground</title>
+</head>
+<frameset cols="44%,56%" rows="*" data-testid="frameset">
+    <frame src="/frames/editor" name="left-pane" title="Left pane editor" data-testid="left-frame">
+    <frame src="/frames/form" name="right-pane" title="Right pane form" data-testid="right-frame">
+    <noframes>
+        <body>
+            <h1>This browser does not support framesets</h1>
+            <p><a th:href="@{/iframes}">Back to the frame lab</a></p>
+        </body>
+    </noframes>
+</frameset>
+</html>

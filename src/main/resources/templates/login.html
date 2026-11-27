@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='session')}"></header>
+
+<main class="page" data-testid="login-page">
+    <div class="shell" style="max-width:980px">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/session}">Session</a><span class="sep">/</span>
+            <span aria-current="page">Sign in</span>
+        </nav>
+
+        <div class="grid grid-2" style="align-items:start">
+            <section class="card section" data-testid="section-login-form">
+                <div class="page-head" style="margin-bottom:16px">
+                    <span class="eyebrow">Server-side form</span>
+                    <h1 style="font-size:1.5rem">Sign in</h1>
+                    <p class="lead" style="font-size:13px">
+                        A classic POST form. Spring stores the user in <code>HttpSession</code> and redirects to
+                        <code>/session</code>.
+                    </p>
+                </div>
+
+                <div class="alert alert-success" th:if="${param.logout}" data-testid="logout-banner">
+                    <span class="alert-icon">✓</span>
+                    <div class="alert-body"><strong>Signed out</strong>Your session was invalidated.</div>
+                </div>
+
+                <div class="alert alert-danger" th:if="${error}" data-testid="login-error">
+                    <span class="alert-icon">×</span>
+                    <div class="alert-body"><strong>Sign-in failed</strong><span th:text="${error}">Invalid credentials.</span></div>
+                </div>
+
+                <form th:action="@{/login}" method="post" data-testid="login-form">
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input class="input" id="username" name="username" autocomplete="username"
+                               placeholder="demo" required data-testid="login-username">
+                        <span class="hint">Try <code>demo</code>.</span>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input class="input" id="password" name="password" type="password"
+                               autocomplete="current-password" placeholder="demo" required data-testid="login-password">
+                        <span class="hint">Password is <code>demo</code> or <code>secret</code>.</span>
+                    </div>
+                    <label class="check mb-16">
+                        <input type="checkbox" name="remember" value="yes" data-testid="login-remember">
+                        <span>Remember this browser (demo only)</span>
+                    </label>
+                    <div class="btn-row">
+                        <button class="btn btn-primary" type="submit" data-testid="login-submit">Sign in</button>
+                        <button class="btn" type="reset" data-testid="login-reset">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <div>
+                <section class="card section" data-testid="section-login-hints">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">Test notes</span>
+                            <h2 style="font-size:1rem">What to practise</h2>
+                        </div>
+                    </div>
+                    <ul class="small muted" style="margin:0;padding-left:18px">
+                        <li>Fill by label: <code>page.getByLabel("Username")</code>.</li>
+                        <li>Submit and assert the redirect to <code>/session</code>.</li>
+                        <li>Assert the error banner with a wrong password.</li>
+                        <li>Read the session cookie from <code>context.cookies()</code>.</li>
+                        <li>Save <code>storageState</code> and reuse it for a second test.</li>
+                    </ul>
+                    <pre class="mt-16"><code>page.getByLabel("Username").fill("demo");
+page.getByLabel("Password").fill("secret");
+page.getByTestId("login-submit").click();
+assertThat(page).hasURL(Pattern.compile("/session$"));</code></pre>
+                </section>
+
+                <section class="card section" data-testid="section-login-state">
+                    <div class="demo-label">Already signed in?</div>
+                    <p class="small muted">
+                        The session page shows the current server-side user, session id and login count.
+                    </p>
+                    <a class="btn btn-sm" th:href="@{/session}" data-testid="login-back-to-session">Open session page</a>
+                    <a class="btn btn-sm" th:href="@{/logout}" data-testid="login-logout">Log out</a>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

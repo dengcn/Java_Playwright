@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='levels')}"></header>
+
+<main class="page" data-testid="level-1-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <span aria-current="page">Level 1 · Modules</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Layered navigation · level 1 of 3</span>
+            <h1>Choose a module</h1>
+            <p class="lead">
+                This is the first layer. Each card is a real navigation step with its own URL state;
+                Playwright can assert the breadcrumb, the active card and the query string after every click.
+            </p>
+        </div>
+
+        <div class="grid grid-2" data-testid="module-grid">
+            <a class="card" th:each="module, iter : ${modules}"
+               th:href="@{/level-2(module=${module.key()})}"
+               style="color:inherit;position:relative;overflow:hidden"
+               th:attr="data-testid='module-' + ${module.key()},data-module=${module.key()}">
+                <div style="position:absolute;inset:0 auto 0 0;width:4px"
+                     th:style="'background:' + ${iter.index % 2 == 0 ? '#4f46e5' : '#0ea5e9'}"></div>
+                <div class="flex between center mb-8">
+                    <span class="badge" th:text="'Module ' + ${iter.count}">Module 1</span>
+                    <span class="tiny mono muted" th:text="${module.key()}">forms</span>
+                </div>
+                <div class="flex center gap-8 mb-8">
+                    <span style="font-size:24px" th:text="${module.icon()}">⌨️</span>
+                    <h2 class="mb-0" th:text="${module.title()}">Forms &amp; Inputs</h2>
+                </div>
+                <p class="small muted" th:text="${module.blurb()}">Blurb</p>
+                <div class="flex wrap gap-4">
+                    <span class="badge" th:each="sec : ${module.sections()}" th:text="${sec.title()}">Section</span>
+                </div>
+                <div class="card-footer flex between center">
+                    <span class="small muted" th:text="${module.sections().size()} + ' sections in this module'">5 sections</span>
+                    <span class="small"><b>Open level 2 →</b></span>
+                </div>
+            </a>
+        </div>
+
+        <div class="card mt-24" data-testid="level-1-hint">
+            <div class="flex between center wrap gap-16">
+                <div>
+                    <h3 class="mb-0">Where does level 3 live?</h3>
+                    <p class="small muted mb-0">Every section opens the mega showcase, scrolled to that section's anchor. The URL is <code>/showcase#section-id</code>.</p>
+                </div>
+                <a class="btn btn-primary" th:href="@{/showcase}" data-testid="jump-showcase">Skip to showcase</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

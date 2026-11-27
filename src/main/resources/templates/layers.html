@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='layers')}"></header>
+
+<main class="page" data-testid="layers-page">
+    <div class="shell">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" data-testid="breadcrumbs">
+            <a th:href="@{/}">Home</a><span class="sep">/</span>
+            <a th:href="@{/showcase}">Showcase</a><span class="sep">/</span>
+            <span aria-current="page">Layered UI</span>
+        </nav>
+
+        <div class="page-head">
+            <span class="eyebrow">Deep dive · stacking</span>
+            <h1>Layered UI &amp; z-index</h1>
+            <p class="lead">
+                Overlapping panels, three nested modals, a drawer above a modal, a popover, and a live
+                inspector that reads real computed z-index values.
+            </p>
+        </div>
+
+        <!-- ---------------------------------------------------------------- stage -->
+        <section class="card section" data-testid="section-stage">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">01 · Stacking</span>
+                    <h2>Interactive layer stage</h2>
+                    <p>Click any card to select it. Raise, lower, hide and inspect the stack.</p>
+                </div>
+                <span class="badge badge-brand" id="stage-selected" data-testid="stage-selected">selected: floating</span>
+            </div>
+
+            <div class="layer-stage" id="layer-stage" data-testid="layer-stage">
+                <div class="layer layer-base" data-layer="base" data-testid="stage-layer-base" tabindex="0" style="z-index:1">
+                    <span class="z">z 1</span>
+                    <h4>Base layer</h4>
+                    <p class="muted">The canvas: absolutely positioned, inset 18px.</p>
+                </div>
+                <div class="layer layer-panel" data-layer="panel" data-testid="stage-layer-panel" tabindex="0" style="z-index:10">
+                    <span class="z">z 10</span>
+                    <h4>Panel layer</h4>
+                    <p class="muted">Content panel above the base.</p>
+                    <div class="badge badge-brand">z-index: 10</div>
+                </div>
+                <div class="layer layer-card" data-layer="card" data-testid="stage-layer-card" tabindex="0" style="z-index:20">
+                    <span class="z">z 20</span>
+                    <h4>Floating card</h4>
+                    <p class="muted">Overlaps the panel. Click the overlap to see which layer wins.</p>
+                </div>
+                <div class="layer layer-badge" data-layer="badge" data-testid="stage-layer-badge" tabindex="0" style="z-index:30">
+                    <span class="z">z 30</span>
+                    <h4>Badge layer</h4>
+                    <div class="badge badge-warn">z-index: 30</div>
+                </div>
+                <div class="layer layer-floating" data-layer="floating" data-testid="stage-layer-floating" tabindex="0" style="z-index:40">
+                    <span class="z">z 40</span>
+                    <h4>Floating tooltip</h4>
+                    <p style="color:#94a3b8">Top of the local stack. Dark surface for contrast.</p>
+                </div>
+            </div>
+
+            <div class="btn-row mt-16">
+                <button class="btn btn-sm btn-primary" type="button" id="raise-layer" data-testid="raise-layer">Raise selected</button>
+                <button class="btn btn-sm" type="button" id="lower-layer" data-testid="lower-layer">Lower selected</button>
+                <button class="btn btn-sm" type="button" id="hide-layer" data-testid="hide-layer">Hide selected</button>
+                <button class="btn btn-sm" type="button" id="reset-layers" data-testid="reset-layers">Reset stack</button>
+                <button class="btn btn-sm btn-dark" type="button" id="inspect-layers" data-testid="inspect-layers">Inspect computed styles</button>
+            </div>
+
+            <div class="table-wrap mt-16">
+                <table class="table table-compact" data-testid="layer-table">
+                    <thead><tr><th>Layer</th><th>Inline z</th><th>Computed z</th><th>Display</th><th>Bounding box</th></tr></thead>
+                    <tbody id="layer-inspector"><tr><td colspan="5" class="small muted">Press “Inspect computed styles”.</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------------------- modals -->
+        <section class="card section" data-testid="section-nested-modals">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">02 · Top layers</span>
+                    <h2>Three nested modals &amp; a drawer above</h2>
+                    <p>Each modal has a higher stacking order. Escape always closes the topmost layer.</p>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" type="button" data-open-modal="layer-modal-1" data-testid="open-layer-modal-1">
+                    Open layer 1
+                </button>
+                <button class="btn" type="button" data-open-modal="layer-modal-form" data-testid="open-layer-modal-form">
+                    Modal with form
+                </button>
+                <button class="btn btn-dark" type="button" id="modal-then-drawer" data-testid="modal-then-drawer">
+                    Modal → drawer above
+                </button>
+            </div>
+
+            <div class="note small mt-16">
+                Modal backdrops use <code>z-index: 400</code>; the drawer uses <code>z-index: 460</code>.
+                The drawer therefore stays clickable while the modal backdrop is visible underneath.
+            </div>
+
+            <div class="event-log mt-16" data-testid="event-log"><div data-log-body></div></div>
+        </section>
+
+        <!-- ------------------------------------------------------- stacking contexts -->
+        <section class="card section" data-testid="section-stacking-context">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">03 · Gotchas</span>
+                    <h2>Stacking contexts beat big numbers</h2>
+                    <p>A child with <code>z-index: 999</code> cannot escape a parent that creates a context with <code>z-index: 1</code>.</p>
+                </div>
+            </div>
+
+            <div style="position:relative;height:170px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)">
+                <div style="position:absolute;left:20px;top:20px;width:260px;height:110px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:12px;z-index:1">
+                    <strong class="small">Parent A · z-index: 1</strong>
+                    <div class="tiny muted">Creates a stacking context.</div>
+                    <div style="position:absolute;left:130px;top:52px;width:210px;height:70px;background:#4f46e5;color:#fff;border-radius:8px;padding:10px;z-index:999">
+                        Child · z-index: 999
+                    </div>
+                </div>
+                <div style="position:absolute;left:330px;top:60px;width:240px;height:90px;background:#e0f2fe;border:1px solid #bae6fd;border-radius:10px;padding:12px;z-index:2">
+                    <strong class="small">Parent B · z-index: 2</strong>
+                    <div class="tiny muted">Paints above Parent A's 999 child.</div>
+                </div>
+            </div>
+            <p class="small muted mt-12 mb-0">Playwright does not care about paint order for locator resolution, but it does matter for clickability and hit-testing.</p>
+        </section>
+
+        <!-- ------------------------------------------------------------ layering tips -->
+        <section class="card section" data-testid="section-layer-tips">
+            <div class="section-head">
+                <div><span class="eyebrow">04 · Testing</span><h2>What to assert</h2></div>
+            </div>
+            <div class="grid grid-3">
+                <div>
+                    <h4 class="small">Visibility</h4>
+                    <p class="small muted">A covered element can still be “visible” to Playwright. Assert <code>toBeInViewport()</code> and attempt the action — hit testing decides.</p>
+                </div>
+                <div>
+                    <h4 class="small">Topmost dialog</h4>
+                    <p class="small muted">Use <code>getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Child"))</code> instead of a bare dialog locator.</p>
+                </div>
+                <div>
+                    <h4 class="small">Escape order</h4>
+                    <p class="small muted">Press Escape once and assert only the child closed; press again for the parent.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- ---------------------------------------------------------- nested modals -->
+<div class="modal-backdrop" id="layer-modal-1" role="dialog" aria-modal="true" aria-labelledby="layer-modal-1-title" aria-hidden="true" data-level="1" data-testid="layer-modal-1">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="layer-modal-1-title">Layer 1 · modal</h3>
+            <button class="modal-close" type="button" data-close-modal="layer-modal-1" aria-label="Close layer 1" data-testid="close-layer-1">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">First backdrop at <code>z-index: 400</code>. Opening the next modal stacks another backdrop.</p>
+            <div class="badge badge-brand mb-16">z-index: 400 · level 1</div>
+            <div class="field">
+                <label for="layer-1-input">Layer 1 input</label>
+                <input class="input" id="layer-1-input" placeholder="Type here…" data-autofocus data-testid="layer-1-input">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-close-modal="layer-modal-1" data-testid="cancel-layer-1">Close</button>
+            <button class="btn btn-primary" type="button" data-open-modal="layer-modal-2" data-testid="open-layer-2">Open layer 2</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="layer-modal-2" role="dialog" aria-modal="true" aria-labelledby="layer-modal-2-title" aria-hidden="true" data-level="2" data-testid="layer-modal-2">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="layer-modal-2-title">Layer 2 · nested modal</h3>
+            <button class="modal-close" type="button" data-close-modal="layer-modal-2" aria-label="Close layer 2" data-testid="close-layer-2">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">The second dialog is a sibling with the same z-index; DOM order puts it on top.</p>
+            <div class="badge badge-brand mb-16">level 2</div>
+            <div class="alert alert-info"><span class="alert-icon">i</span><div class="alert-body">Escape closes this dialog, not layer 1.</div></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn" type="button" data-close-modal="layer-modal-2" data-testid="cancel-layer-2">Back</button>
+            <button class="btn btn-primary" type="button" data-open-modal="layer-modal-3" data-testid="open-layer-3">Open layer 3</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="layer-modal-3" role="dialog" aria-modal="true" aria-labelledby="layer-modal-3-title" aria-hidden="true" data-level="3" data-testid="layer-modal-3">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="layer-modal-3-title">Layer 3 · topmost</h3>
+            <button class="modal-close" type="button" data-close-modal="layer-modal-3" aria-label="Close layer 3" data-testid="close-layer-3">×</button>
+        </div>
+        <div class="modal-body">
+            <p class="mt-0">Three backdrops are now stacked. The topmost modal can still open a drawer above everything.</p>
+            <div class="badge badge-warn mb-16">level 3</div>
+            <button class="btn btn-sm" type="button" data-open-drawer="layer-drawer" data-testid="layer-3-open-drawer">Open drawer above all</button>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" data-close-modal="layer-modal-3" data-testid="cancel-layer-3">Close top</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="layer-modal-form" role="dialog" aria-modal="true" aria-labelledby="layer-form-title" aria-hidden="true" data-level="1" data-testid="layer-modal-form">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="layer-form-title">Modal with a form</h3>
+            <button class="modal-close" type="button" data-close-modal="layer-modal-form" aria-label="Close form modal">×</button>
+        </div>
+        <form action="/form/echo" method="post">
+            <div class="modal-body">
+                <div class="field">
+                    <label for="layer-form-name">Name</label>
+                    <input class="input" id="layer-form-name" name="layerName" placeholder="Grace" data-autofocus data-testid="layer-form-name">
+                </div>
+                <div class="field">
+                    <label for="layer-form-role">Role</label>
+                    <select class="select" id="layer-form-role" name="layerRole" data-testid="layer-form-role">
+                        <option>Engineer</option><option>QA</option><option>Product</option>
+                    </select>
+                </div>
+                <p class="tiny muted mb-0">Submitting navigates to the server echo page — even from the top layer.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" type="button" data-close-modal="layer-modal-form" data-testid="layer-form-cancel">Cancel</button>
+                <button class="btn btn-primary" type="submit" data-testid="layer-form-submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="scrim" data-scrim-for="layer-drawer" data-testid="layer-drawer-scrim"></div>
+<aside class="drawer" id="layer-drawer" aria-hidden="true" aria-labelledby="layer-drawer-title" data-testid="layer-drawer">
+    <div class="drawer-header">
+        <h3 id="layer-drawer-title" class="mb-0">Drawer above modals</h3>
+        <button class="modal-close" type="button" data-close-drawer="layer-drawer" aria-label="Close drawer" data-testid="close-layer-drawer">×</button>
+    </div>
+    <div class="drawer-body">
+        <p class="small muted">This drawer has <code>z-index: 460</code>. Its scrim is <code>450</code>. The modal backdrop is <code>400</code>.</p>
+        <div class="note small">Escape: the drawer closes first, then the modals from the top down.</div>
+        <div class="field mt-16">
+            <label for="layer-drawer-note">Drawer note</label>
+            <input class="input" id="layer-drawer-note" placeholder="Still clickable…" data-autofocus data-testid="layer-drawer-note">
+        </div>
+    </div>
+    <div class="drawer-footer">
+        <button class="btn btn-primary btn-block" type="button" data-close-drawer="layer-drawer" data-toast="Drawer saved above 3 modals" data-toast-type="ok" data-testid="save-layer-drawer">Save</button>
+    </div>
+</aside>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/layers.js}"></script>
+<script th:src="@{/js/dialogs.js}"></script>
+</body>
+</html>

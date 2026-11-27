@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(title=${title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(active='home')}"></header>
+
+<main class="page" data-testid="home-page">
+    <section class="hero">
+        <div class="shell hero-grid">
+            <div>
+                <span class="eyebrow">Spring Boot · Thymeleaf · Playwright</span>
+                <h1>A UI lab built for <span class="grad">Playwright</span> practice.</h1>
+                <p class="lead">
+                    One small Spring Boot app that contains every control you normally have to fake:
+                    three-level navigation, nested iframes, hover menus, custom selects, drag &amp; drop,
+                    layered modals, shadow DOM, async content, uploads and downloads.
+                </p>
+                <div class="btn-row mt-24">
+                    <a class="btn btn-primary btn-lg" th:href="@{/showcase}" data-testid="cta-showcase">
+                        Open the showcase →
+                    </a>
+                    <a class="btn btn-lg" th:href="@{/iframes}" data-testid="cta-frames">Frame lab</a>
+                    <a class="btn btn-ghost btn-lg" th:href="@{/level-1}" data-testid="cta-level1">Start at level 1</a>
+                </div>
+                <div class="stat-row" data-testid="home-stats">
+                    <div class="stat"><b>3</b><span>navigation levels</span></div>
+                    <div class="stat"><b>20+</b><span>showcase sections</span></div>
+                    <div class="stat"><b>3</b><span>nested iframe levels</span></div>
+                    <div class="stat"><b>150+</b><span>data-testid hooks</span></div>
+                </div>
+            </div>
+            <aside class="hero-panel" aria-label="Quick start">
+                <div class="dots"><i></i><i></i><i></i></div>
+                <div><span class="c"># start the playground</span></div>
+                <div><span class="k">$</span> mvn spring-boot:run</div>
+                <div>&nbsp;</div>
+                <div><span class="c"># then point Playwright at</span></div>
+                <div><span class="s">http://localhost:8080</span></div>
+                <div>&nbsp;</div>
+                <div><span class="c"># every useful node has</span></div>
+                <div><span class="k">page.getByTestId</span>(<span class="s">"..."</span>)</div>
+                <div>&nbsp;</div>
+                <div><span class="c"># tip: press the [data-testid] button</span></div>
+                <div><span class="c"># in the header to outline them all</span></div>
+            </aside>
+        </div>
+    </section>
+
+    <div class="shell">
+        <section class="section" data-testid="home-entry-points">
+            <div class="section-head">
+                <div>
+                    <h2>Four ways in</h2>
+                    <p>Pick a learning path — each one exposes different locator and synchronisation challenges.</p>
+                </div>
+            </div>
+            <div class="grid grid-4">
+                <a class="card" th:href="@{/level-1}" style="color:inherit" data-testid="entry-levels">
+                    <div class="badge badge-brand mb-16">Layered navigation</div>
+                    <h3>Go three levels deep</h3>
+                    <p class="small muted mb-0">Home → modules → sections → showcase, with breadcrumbs and query-string state at every level.</p>
+                    <div class="mt-16 small"><b>Start →</b></div>
+                </a>
+                <a class="card" th:href="@{/showcase}" style="color:inherit" data-testid="entry-showcase">
+                    <div class="badge badge-sky mb-16">Element catalogue</div>
+                    <h3>Every control, one page</h3>
+                    <p class="small muted mb-0">Inputs, tables, tabs, overlays, widgets, media and embeds in a single sticky-index page.</p>
+                    <div class="mt-16 small"><b>Browse →</b></div>
+                </a>
+                <a class="card" th:href="@{/iframes}" style="color:inherit" data-testid="entry-frames">
+                    <div class="badge badge-ok mb-16">Frame lab</div>
+                    <h3>Nested iframes</h3>
+                    <p class="small muted mb-0">Three levels of same-origin frames, a sandboxed frame, srcdoc content and a dynamic frame.</p>
+                    <div class="mt-16 small"><b>Switch frames →</b></div>
+                </a>
+                <a class="card" th:href="@{/layers}" style="color:inherit" data-testid="entry-layers">
+                    <div class="badge badge-warn mb-16">Overlay lab</div>
+                    <h3>Stacked layers</h3>
+                    <p class="small muted mb-0">Nested modals, drawers, popovers and a live z-index inspector to test visibility rules.</p>
+                    <div class="mt-16 small"><b>Inspect layers →</b></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" data-testid="home-modules">
+            <div class="section-head">
+                <div>
+                    <h2>The catalogue by module</h2>
+                    <p th:text="${modules.size()} + ' modules · each section links to a live demo'">4 modules</p>
+                </div>
+                <a class="btn btn-sm" th:href="@{/level-1}">See level 1 →</a>
+            </div>
+            <div class="grid grid-2">
+                <article class="card" th:each="module : ${modules}" th:attr="data-module=${module.key()}"
+                         data-testid="module-card">
+                    <div class="flex between center mb-8">
+                        <div class="flex center gap-8">
+                            <span style="font-size:20px" th:text="${module.icon()}">⌨️</span>
+                            <h3 class="mb-0" th:text="${module.title()}">Forms</h3>
+                        </div>
+                        <span class="badge" th:text="${module.sections().size()} + ' sections'">5 sections</span>
+                    </div>
+                    <p class="small muted" th:text="${module.blurb()}">Description</p>
+                    <ul class="small" style="margin:0;padding-left:18px">
+                        <li th:each="sec : ${module.sections()}" th:text="${sec.title()}">Section</li>
+                    </ul>
+                    <div class="card-footer">
+                        <a class="small" th:href="@{/level-2(module=${module.key()})}"
+                           th:attr="data-testid='open-module-' + ${module.key()}">Explore module →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" data-testid="home-deep-dives">
+            <div class="section-head">
+                <div>
+                    <h2>Deep-dive pages</h2>
+                    <p>Focused labs where the tricky interactions live.</p>
+                </div>
+            </div>
+            <div class="grid grid-3">
+                <a class="panel panel-pad" th:href="@{/dropdowns}" style="color:inherit" data-testid="dive-dropdowns">
+                    <h3>▾ Dropdowns &amp; menus</h3>
+                    <p class="small muted mb-0">Hover menus, staggered submenus, a mega menu, native selects, ARIA combobox and a context menu.</p>
+                </a>
+                <a class="panel panel-pad" th:href="@{/tables}" style="color:inherit" data-testid="dive-tables">
+                    <h3>▦ Tables</h3>
+                    <p class="small muted mb-0">Sorting, row selection, inline editing, expandable rows and a server-paginated grid.</p>
+                </a>
+                <a class="panel panel-pad" th:href="@{/interactions}" style="color:inherit" data-testid="dive-interactions">
+                    <h3>✥ Interactions</h3>
+                    <p class="small muted mb-0">HTML5 drag &amp; drop, sortable lists, resizable splits, right-click, hotkeys and hover states.</p>
+                </a>
+                <a class="panel panel-pad" th:href="@{/dialogs}" style="color:inherit" data-testid="dive-dialogs">
+                    <h3>◫ Dialogs</h3>
+                    <p class="small muted mb-0">Native alert/confirm/prompt, custom modals, nested confirmation, toasts and a drawer.</p>
+                </a>
+                <a class="panel panel-pad" th:href="@{/dynamic}" style="color:inherit" data-testid="dive-dynamic">
+                    <h3>◌ Dynamic DOM</h3>
+                    <p class="small muted mb-0">Delayed nodes, polling, infinite scroll, skeletons, lazy images and open shadow roots.</p>
+                </a>
+                <a class="panel panel-pad" th:href="@{/media}" style="color:inherit" data-testid="dive-media">
+                    <h3>◈ Media &amp; files</h3>
+                    <p class="small muted mb-0">Upload (input + dropzone), downloads, clipboard, SVG, canvas, audio, video and object embeds.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" data-testid="home-checklist">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Playwright practice checklist</h2>
+                    <span class="badge badge-ok">all covered</span>
+                </div>
+                <div class="grid grid-3">
+                    <div>
+                        <h4 class="small">Locators</h4>
+                        <ul class="small muted">
+                            <li>getByTestId, getByRole, getByLabel</li>
+                            <li>CSS + XPath, text and partial text</li>
+                            <li>Filtering, nth, strict-mode violations</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="small">Actions</h4>
+                        <ul class="small muted">
+                            <li>click, dblclick, right-click, hover</li>
+                            <li>fill, type, press, check, selectOption</li>
+                            <li>dragTo, setInputFiles, screenshots</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="small">Waiting &amp; frames</h4>
+                        <ul class="small muted">
+                            <li>Auto-wait vs. explicit assertions</li>
+                            <li>frameLocator, nested frames, frameset</li>
+                            <li>Network idle, SSE, polling, lazy content</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
