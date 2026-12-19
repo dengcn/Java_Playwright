@@ -9,6 +9,10 @@ The second half of the project is an **end-to-end test suite written with Playwr
 tests run against the real application on a random port, use stable `data-testid` hooks, and save a
 screenshot, page HTML and Playwright trace whenever a test fails.
 
+> 🎓 **Learning Playwright?** Start with the course in [`course/README.md`](course/README.md):
+> 19 lessons from setup to a capstone project, with exercises in
+> `src/test/java/com/example/playground/learn/` and this suite as the answer key.
+
 ---
 
 ## Requirements
@@ -186,8 +190,8 @@ Other debugging options:
 mvn test -Dtest=FramesTest -Dplaywright.headless=false -Dplaywright.slowmo=400
 
 # Playwright Inspector (pause on every action)
-set PWDEBUG=1
-mvn test -Dtest=DropdownsTest#customSelect
+PWDEBUG=1 mvn test -Dtest=DropdownsTest#customSelect          # macOS / Linux
+# Windows (cmd): set PWDEBUG=1   then   mvn test -Dtest=DropdownsTest#customSelect
 ```
 
 ---
