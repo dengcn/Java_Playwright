@@ -8,6 +8,9 @@ project.
 Everything runs locally against the **Playground** app in this repo (Spring
 Boot), so no lesson depends on an external website.
 
+> 🧭 **New here?** Read [`STUDY-GUIDE.md`](STUDY-GUIDE.md) first: setup in IntelliJ,
+> the daily routine, what to do when stuck, and where the code is for each lesson.
+
 ---
 
 ## How the course works
