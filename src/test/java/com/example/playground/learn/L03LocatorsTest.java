@@ -18,7 +18,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * Lesson 03 - Locators. Read course/lessons/03-locators.md first.
  * Reference answers: src/test/java/com/example/playground/e2e/
  */
-@Disabled("Lesson 03: delete this line when you start the lesson")
 @DisplayName("L03 Locators")
 class L03LocatorsTest extends PlaywrightTestBase {
 
@@ -26,9 +25,18 @@ class L03LocatorsTest extends PlaywrightTestBase {
     @DisplayName("Exercise 1: sign in with getByLabel + getByRole")
     void exercise1_loginWithLabelsAndRoles() {
         open("/login");
-        // TODO getByLabel("Username") / getByLabel("Password"), getByRole(BUTTON, "Sign in")
-        // TODO assert you left /login
-        fail("Not implemented yet");
+
+        // getByLabel finds an input through its <label for="...">, the way a user reads the form.
+        page.getByLabel("Username").fill("demo");
+        page.getByLabel("Password").fill("demo");
+
+        // getByRole finds the button by its role and its accessible name (the visible text "Sign in").
+        // A plain getByRole(BUTTON) would match "Sign in" and "Reset" -> strict-mode violation.
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Sign in")).click();
+
+        // A good login redirects to /session. hasURL retries until the redirect has happened.
+        assertThat(page).not().hasURL(Pattern.compile("/login"));
+        assertThat(page).hasURL(Pattern.compile("/session$"));
     }
 
     @Test
